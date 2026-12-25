@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@arwes/react": "1.0.0-next.25020502",
+    "@fontsource-variable/oxanium": "6.0.0",
+    "@fontsource/chakra-petch": "6.0.0",
     "next": "16.5.3",
     "react": "18.3.1",
     "react-dom": "18.3.1"
