@@ -1,0 +1,13 @@
+.root {
+  position: relative;
+}
+
+.frame {
+  --arwes-frames-line-color: var(--color-line);
+  --arwes-frames-bg-color: var(--color-surface);
+}
+
+.content {
+  position: relative;
+  padding: 2rem;
+}

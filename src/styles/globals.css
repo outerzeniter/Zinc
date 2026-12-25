@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #020a0d;
+  --color-surface: hsl(185 75% 50% / 0.08);
+  --color-line: hsl(185 85% 55%);
+  --color-heading: hsl(185 85% 75%);
+  --color-text: hsl(185 25% 78%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: var(--color-heading);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}

@@ -1,1 +1,34 @@
 # Zinc
+
+A sci-fi styled static website built with [Next.js](https://nextjs.org) and
+[Arwes](https://github.com/arwes/arwes).
+
+## Running it
+
+Needs Node.js 20.9 or newer.
+
+```sh
+npm install
+npm run dev        # development server at http://localhost:3000
+npm run build      # static site, written to ./out
+npm start          # serve ./out locally
+npm run typecheck
+```
+
+`out/` can be uploaded to any static host.
+
+## Where things live
+
+- `src/pages/`: one file per route (Next.js Pages Router).
+- `src/ui/`: visual components. This is the only place that imports Arwes.
+- `src/styles/globals.css`: colours and base styles.
+
+## Constraints
+
+- **Arwes is no longer maintained.** It is pinned to an exact version. Pages
+  import from `@/ui`, never from `@arwes/react`, so it can be replaced later.
+- **Stay on React 18 and Next.js 16.** Arwes requires React 18, and Next.js 17
+  will drop it. `next build` prints a deprecation warning about this.
+- **Use the Pages Router, not `app/`.** The App Router runs on React Server
+  Components and Next.js's own React 19 build, and Arwes supports neither.
+- **Leave `reactStrictMode` off.** Arwes does not work with strict mode.
