@@ -21,6 +21,8 @@ export type Benefit = {
   title: string;
   text: string;
   sources: { label: string; href: string }[];
+  /** The feature page that says more. */
+  more: { label: string; href: string };
 };
 
 /** Each claim is worded to match its source. Check the source before editing. */
@@ -38,6 +40,7 @@ export const benefitsContent = {
           href: 'https://link.springer.com/article/10.1007/s10648-019-09498-w',
         },
       ],
+      more: { label: 'More about Motivation', href: '/features/motivation/' },
     },
     {
       title: 'Planned breaks can keep you fresher',
@@ -52,6 +55,7 @@ export const benefitsContent = {
           href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/',
         },
       ],
+      more: { label: 'More about Focus Sessions', href: '/features/focus-sessions/' },
     },
     {
       title: 'Regular sessions beat cramming',
@@ -62,6 +66,7 @@ export const benefitsContent = {
           href: 'https://pubmed.ncbi.nlm.nih.gov/16719566/',
         },
       ],
+      more: { label: 'More about Spaced Study', href: '/features/spaced-study/' },
     },
   ] satisfies Benefit[],
 };

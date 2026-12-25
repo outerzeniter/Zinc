@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import Link from 'next/link';
 import { GlowHeading, Panel } from '@/ui';
 import { benefitsContent } from './content';
 import styles from './Benefits.module.css';
@@ -12,11 +13,14 @@ export function Benefits() {
       <GlowHeading as="h2">{headline}</GlowHeading>
       <p className={styles.intro}>{intro}</p>
       <ul className={styles.list}>
-        {benefits.map(({ title, text, sources }) => (
+        {benefits.map(({ title, text, sources, more }) => (
           <li key={title}>
             <Panel>
               <GlowHeading as="h3">{title}</GlowHeading>
               <p>{text}</p>
+              <p className={styles.more}>
+                <Link href={more.href}>{more.label}</Link>
+              </p>
               <p className={styles.source}>
                 {sources.length > 1 ? 'Sources: ' : 'Source: '}
                 {sources.map(({ label, href }, index) => (

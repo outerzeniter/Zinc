@@ -1,11 +1,12 @@
 import Head from 'next/head';
 import { Benefits } from '@/components/home/Benefits';
 import { HomeHero } from '@/components/home/HomeHero';
+import { features } from '@/content/features';
 import { SiteShell } from '@/ui';
 
 const LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Style guide', href: '/style-guide/' },
+  { label: 'Features', href: `/features/${features[0].slug}/` },
 ];
 
 export default function HomePage() {
