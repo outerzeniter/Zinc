@@ -15,7 +15,19 @@ npm start          # serve ./out locally
 npm run typecheck
 ```
 
-`out/` can be uploaded to any static host.
+`out/` can be uploaded to any static host. If the site won't sit at the root of
+its domain, set the folder when building: `BASE_PATH=/Zinc npm run build`.
+
+## Publishing
+
+`.github/workflows/publish.yml` builds every pull request, and publishes `main`
+to GitHub Pages at <https://outerzeniter.github.io/Zinc/>. It needs **Settings >
+Pages > Source** set to **GitHub Actions**. The workflow reads the site's folder
+from that setting, so moving to a custom domain needs no code change, only a new
+run of the workflow.
+
+Use `next/link` for links between pages. It adds the folder; a plain
+`<a href="/...">` or `<img src="/...">` does not.
 
 ## Where things live
 
