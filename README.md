@@ -33,7 +33,9 @@ Use `next/link` for links between pages. It adds the folder; a plain
 
 - `src/pages/`: one file per route (Next.js Pages Router).
 - `src/components/home/`: the home page. Its text and button links are in
-  `content.ts`.
+  `content.ts`, including the clickable Circuit and the planned game features.
+- `src/components/circuit/`: the Circuit map, shared by the home page and the
+  feature pages.
 - `src/ui/`: visual components. This is the only place that imports Arwes.
 - `src/styles/globals.css`: colours, fonts and base styles. Values marked "guess"
   were picked by eye.

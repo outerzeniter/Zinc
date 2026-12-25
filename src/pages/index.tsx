@@ -1,5 +1,7 @@
 import Head from 'next/head';
 import { Benefits } from '@/components/home/Benefits';
+import { Circuit } from '@/components/home/Circuit';
+import { GameFeatures } from '@/components/home/GameFeatures';
 import { HomeHero } from '@/components/home/HomeHero';
 import { features } from '@/content/features';
 import { SiteShell } from '@/ui';
@@ -23,6 +25,8 @@ export default function HomePage() {
         />
       </Head>
       <HomeHero />
+      <Circuit />
+      <GameFeatures />
       <Benefits />
     </SiteShell>
   );
