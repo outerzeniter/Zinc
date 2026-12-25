@@ -53,8 +53,8 @@ const breaks = {
  * Every entry becomes a page at /features/<slug>/ and a tab in the bar at the
  * bottom of each feature page, in this order.
  *
- * The game has not been made yet. Sentences marked [Idea] suggest how it could
- * work: confirm or replace them, and never describe it as already available.
+ * The game has not been made yet, so describe what it will do as planned, never
+ * as already available.
  */
 export const features: Feature[] = [
   {
@@ -69,7 +69,7 @@ export const features: Feature[] = [
         illustration: 'orbit',
         body: [
           'Homework can be easier to start when it has a clear beginning and end. A session gives you both: one task and one timer.',
-          '[Idea] While the timer runs, your explorer could move deeper into the dungeon, one room per session.',
+          'The plan for Zincintic: while the timer runs, your explorer moves deeper into the dungeon, one room per session.',
         ],
       },
       {
@@ -80,7 +80,7 @@ export const features: Feature[] = [
         illustrationSide: 'right',
         body: [
           'There is no perfect timer. In a 2025 study of 94 university students, fixed Pomodoro breaks, flexible breaks and self-chosen breaks led to similar productivity.',
-          '[Idea] You could set the length of each run and each rest stop yourself.',
+          'In Zincintic, you will set the length of each run and each rest stop yourself.',
         ],
         source: breaks,
       },
@@ -109,7 +109,7 @@ export const features: Feature[] = [
         illustration: 'calendar',
         body: [
           'Coming back to a topic on different days is called distributed practice. A 2021 review of ten learning techniques found it had one of the strongest effects on learning.',
-          '[Idea] The dungeon could change each day, giving you a reason to come back tomorrow.',
+          'The Zincintic dungeon will change each day, giving you a reason to come back tomorrow.',
         ],
         source: techniques,
       },
@@ -139,7 +139,7 @@ export const features: Feature[] = [
         illustration: 'dungeon',
         body: [
           'A grade can be weeks away. A game can show progress the same day.',
-          '[Idea] Finished sessions could unlock rooms, gear and creatures to collect.',
+          'In Zincintic, finished sessions will unlock rooms, gear and creatures to collect.',
         ],
       },
       {
