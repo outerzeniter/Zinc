@@ -1,64 +1,69 @@
 .emblem {
-  --emblem-color: var(--color-heading);
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+  fill: none;
+  stroke: var(--color-heading);
 }
 
 .halo {
-  fill: var(--emblem-color);
-  opacity: 0.07;
+  fill: var(--color-heading);
+  stroke: none;
+  opacity: 0.08;
   filter: blur(30px);
 }
 
-.orbit {
-  fill: none;
-  stroke: var(--emblem-color);
+.ticks {
+  stroke-width: 10;
+  stroke-dasharray: 0.16 0.84;
+  opacity: 0.55;
+}
+
+.track {
+  stroke-width: 2;
+  opacity: 0.3;
+}
+
+.progress {
+  stroke-width: 6;
+  stroke-dasharray: 70 30;
+  filter: drop-shadow(0 0 8px var(--color-heading));
+  transform: rotate(-90deg);
+  animation: turn 60s linear infinite;
+}
+
+.edge {
   stroke-width: 1.5;
   opacity: 0.4;
 }
 
-.electron {
-  fill: var(--emblem-color);
+.doorway {
+  stroke-width: 3;
+  animation: pulse 3.2s ease-in-out infinite;
 }
 
-.core {
-  fill: var(--emblem-color);
-  filter: drop-shadow(0 0 10px var(--emblem-color));
+.exit {
+  fill: var(--color-accent);
+  stroke: none;
+  filter: drop-shadow(0 0 14px var(--color-accent));
 }
 
-.shell {
-  transform-origin: 0 0;
-  animation: orbit 60s linear infinite;
-}
-
-.shell1 {
-  animation-duration: 24s;
-}
-
-.shell2 {
-  animation-duration: 48s;
-  animation-direction: reverse;
-}
-
-.shell3 {
-  animation-duration: 90s;
-}
-
-.shell4 {
-  animation-duration: 36s;
-  animation-direction: reverse;
-}
-
-@keyframes orbit {
+@keyframes turn {
   to {
-    transform: rotate(360deg);
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shell {
+  .progress,
+  .doorway {
     animation: none;
   }
 }

@@ -5,18 +5,20 @@ import styles from './HomeHero.module.css';
 
 /** The opening section of the home page. Its text comes from content.ts. */
 export function HomeHero() {
-  const { isPlaceholder, headline, pitch, primaryAction, secondaryAction } = homeContent;
+  const { gameName, tagline, pitch, download, secondaryAction } = homeContent;
 
   return (
     <section className={styles.hero}>
       <div className={styles.copy}>
-        {isPlaceholder && <p className={styles.notice}>Placeholder text</p>}
-        <GlowHeading as="h1">{headline}</GlowHeading>
+        <GlowHeading as="h1">{gameName}</GlowHeading>
+        <p className={styles.tagline}>{tagline}</p>
         <p className={styles.pitch}>{pitch}</p>
         <div className={styles.actions}>
-          <CutButton variant="primary" href={primaryAction.href}>
-            {primaryAction.label}
-          </CutButton>
+          {download.href ? (
+            <CutButton href={download.href}>{download.label}</CutButton>
+          ) : (
+            <CutButton disabled>{download.label}</CutButton>
+          )}
           <CutButton variant="secondary" href={secondaryAction.href}>
             {secondaryAction.label}
           </CutButton>

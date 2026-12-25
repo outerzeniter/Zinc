@@ -7,16 +7,15 @@
 }
 
 .copy {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
-.notice {
-  display: inline-block;
-  margin-bottom: 1rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px dashed var(--color-accent);
-  color: var(--color-accent);
-  font-size: 0.8rem;
+.tagline {
+  margin-bottom: 0.75rem;
+  color: var(--color-heading-pale);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.3;
 }
 
 .pitch {
