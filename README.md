@@ -39,6 +39,14 @@ Wrap the page in `SiteShell`, which adds the background, header and footer:
 Pass `useReducedMotion()` as `disabled` to any Arwes `Animator` you add, so
 visitors who prefer reduced motion see the finished state right away.
 
+## Adding a feature page
+
+Add an entry to `src/content/features.ts`. It becomes a page at
+`/features/<slug>/` and a tab on every feature page. Sections come in two
+layouts: `split` (illustration beside text) and `columns` (illustration above
+text columns). Illustrations are listed in
+`src/components/features/illustrations.tsx`.
+
 ## Constraints
 
 - **Arwes is no longer maintained.** It is pinned to an exact version. Pages

@@ -3,6 +3,7 @@
 export { CutButton, type CutButtonProps } from './CutButton';
 export { GlowHeading, type GlowHeadingProps } from './GlowHeading';
 export { Panel, type PanelProps } from './Panel';
+export { Reveal, RevealItem, type RevealItemProps, type RevealProps } from './Reveal';
 export { SiteBackground } from './SiteBackground';
 export { SiteFooter, type SiteFooterProps } from './SiteFooter';
 export { SiteHeader, type NavLink, type SiteHeaderProps } from './SiteHeader';
