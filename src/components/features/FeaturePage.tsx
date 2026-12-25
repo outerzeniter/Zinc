@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import type { Feature, FeatureSection } from '@/content/features';
 import { GlowHeading, Reveal, RevealItem, useReducedMotion } from '@/ui';
 import { illustrations } from './illustrations';
@@ -43,6 +44,11 @@ function Section({ section }: { section: FeatureSection }) {
             </div>
           </>
         )}
+        {section.source && (
+          <RevealItem disabled={still} className={styles.source}>
+            Source: <a href={section.source.href}>{section.source.label}</a>
+          </RevealItem>
+        )}
       </Reveal>
     </section>
   );
@@ -67,6 +73,17 @@ export interface FeaturePageProps {
 
 export function FeaturePage({ feature, features }: FeaturePageProps) {
   const index = features.findIndex(({ slug }) => slug === feature.slug);
+  const tabs = useRef<HTMLUListElement>(null);
+
+  // On narrow screens the tab bar scrolls sideways, so bring the current tab into view.
+  useEffect(() => {
+    const list = tabs.current;
+    const current = list?.querySelector<HTMLElement>('[aria-current]');
+    if (!list || !current) return;
+    const listBox = list.getBoundingClientRect();
+    const box = current.getBoundingClientRect();
+    list.scrollLeft += box.left - listBox.left - (listBox.width - box.width) / 2;
+  }, []);
 
   return (
     <div className={styles.root}>
@@ -91,7 +108,7 @@ export function FeaturePage({ feature, features }: FeaturePageProps) {
 
       <nav className={styles.nav} aria-label="Features">
         <Arrow to={features[index - 1]} label="Previous">«</Arrow>
-        <ul className={styles.tabs}>
+        <ul ref={tabs} className={styles.tabs}>
           {features.map(({ slug, title }) => (
             <li key={slug}>
               <Link

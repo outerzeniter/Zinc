@@ -42,22 +42,53 @@ const Layers = (): ReactElement => (
   </svg>
 );
 
-const Signal = (): ReactElement => (
+const Dungeon = (): ReactElement => (
   <svg viewBox="0 0 400 320" fill="none" stroke="currentColor">
-    <path d="M30 40v240h340" strokeOpacity=".5" />
-    <path d="M30 100h340M30 160h340M30 220h340" strokeOpacity=".18" strokeDasharray="2 6" />
-    <g fill="currentColor" stroke="none" fillOpacity=".25">
-      {[40, 78, 54, 120, 92, 150, 110, 176, 138, 190].map((height, index) => (
-        <rect key={index} x={46 + index * 32} y={280 - height} width="18" height={height} />
-      ))}
+    <path d="M120 80h60M230 105v55M180 185h-60M280 185h40M95 210v30M120 265h140" strokeWidth="10" strokeOpacity=".3" />
+    <g fill="currentColor" fillOpacity=".12" strokeWidth="2">
+      <path d="M50 45h60l10 10v50H60l-10-10z" />
+      <path d="M190 45h80v50l-10 10h-80V55z" />
+      <path d="M190 160h90v50l-10 10h-90v-50z" />
+      <path d="M60 160h60v40l-10 10H50v-40z" />
+      <path d="M50 240h70v40l-10 10H50z" />
     </g>
-    <path d="M55 232l32-36 32 22 32-62 32 26 32-56 32 38 32-64 32 36 32-50" strokeWidth="2.5" />
-    <circle cx="343" cy="86" r="6" fill={accent} stroke="none" />
-    <path d="M343 60v-24M343 112v168" stroke={accent} strokeOpacity=".6" strokeDasharray="3 5" />
+    <g strokeOpacity=".5">
+      <path d="M65 60h15v15M255 90h-15M205 205v-15h15M65 195v-15h15M65 275v-15h15" />
+      <circle cx="225" cy="75" r="12" />
+    </g>
+    <path d="M85 78h145v110H85v77h175" stroke={accent} strokeDasharray="3 7" />
+    <path d="M320 150l30 20v40l-30 20-30-20v-40z" stroke={accent} strokeWidth="2" />
+    <path d="M320 176l12 14-12 14-12-14z" fill={accent} stroke="none" />
+    <path d="M260 240l22 14v24l-22 14-22-14v-24z" fill="currentColor" fillOpacity=".12" strokeWidth="2" />
+    <circle cx="85" cy="78" r="6" fill={accent} stroke="none" />
+  </svg>
+);
+
+const studyDays = [0, 2, 6, 13, 24];
+
+const Calendar = (): ReactElement => (
+  <svg viewBox="0 0 400 320" fill="none" stroke="currentColor">
+    {Array.from({ length: 28 }, (_, day) => {
+      const x = 32 + (day % 7) * 49;
+      const y = 62 + Math.floor(day / 7) * 52;
+      const studied = studyDays.includes(day);
+      return (
+        <g key={day}>
+          <path
+            d={`M${x} ${y}h32l8 8v34h-32l-8-8z`}
+            fill="currentColor"
+            fillOpacity={studied ? 0.35 : 0.06}
+            strokeOpacity={studied ? 1 : 0.35}
+          />
+          {studied && <circle cx={x + 20} cy={y + 21} r="6" fill={accent} stroke="none" />}
+        </g>
+      );
+    })}
+    <path d="M32 40h230l12-12h94" strokeOpacity=".6" />
   </svg>
 );
 
 /** Add an illustration here and its key can be used in src/content/features.ts. */
-export const illustrations = { orbit: Orbit, layers: Layers, signal: Signal };
+export const illustrations = { orbit: Orbit, layers: Layers, dungeon: Dungeon, calendar: Calendar };
 
 export type IllustrationName = keyof typeof illustrations;

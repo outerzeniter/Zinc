@@ -24,16 +24,19 @@ export default function FeatureRoute({ feature }: Props) {
   return (
     <>
       <Head>
-        <title>{`${feature.title} | Zinc`}</title>
+        <title>{`${feature.title} | Zincintic`}</title>
         <meta name="description" content={feature.intro} />
       </Head>
       <SiteShell
         header={{
-          brand: 'Zinc',
-          links: [{ label: 'Features', href: featuresHref }],
+          brand: 'Zincintic',
+          links: [
+            { label: 'Home', href: '/' },
+            { label: 'Features', href: featuresHref },
+          ],
           current: featuresHref,
         }}
-        footer={{ left: 'Zinc' }}
+        footer={{ left: 'Zincintic' }}
       >
         {/* The key restarts the entrance animations when switching features. */}
         <FeaturePage key={feature.slug} feature={feature} features={features} />
