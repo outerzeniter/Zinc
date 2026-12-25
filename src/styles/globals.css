@@ -58,10 +58,3 @@ h1 {
 p {
   margin: 0;
 }
-
-.placeholder {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  padding: 1.5rem;
-}

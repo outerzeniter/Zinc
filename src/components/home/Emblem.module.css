@@ -1,0 +1,69 @@
+.emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-heading);
+}
+
+.halo {
+  fill: var(--color-heading);
+  stroke: none;
+  opacity: 0.08;
+  filter: blur(30px);
+}
+
+.ticks {
+  stroke-width: 10;
+  stroke-dasharray: 0.16 0.84;
+  opacity: 0.55;
+}
+
+.track {
+  stroke-width: 2;
+  opacity: 0.3;
+}
+
+.progress {
+  stroke-width: 6;
+  stroke-dasharray: 70 30;
+  filter: drop-shadow(0 0 8px var(--color-heading));
+  transform: rotate(-90deg);
+  animation: turn 60s linear infinite;
+}
+
+.edge {
+  stroke-width: 1.5;
+  opacity: 0.4;
+}
+
+.doorway {
+  stroke-width: 3;
+  animation: pulse 3.2s ease-in-out infinite;
+}
+
+.exit {
+  fill: var(--color-accent);
+  stroke: none;
+  filter: drop-shadow(0 0 14px var(--color-accent));
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress,
+  .doorway {
+    animation: none;
+  }
+}

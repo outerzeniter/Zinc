@@ -1,12 +1,28 @@
-import { Panel } from '@/ui';
+import Head from 'next/head';
+import { Benefits } from '@/components/home/Benefits';
+import { HomeHero } from '@/components/home/HomeHero';
+import { SiteShell } from '@/ui';
+
+const LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Style guide', href: '/style-guide/' },
+];
 
 export default function HomePage() {
   return (
-    <main className="placeholder">
-      <Panel>
-        <h1>Zinc</h1>
-        <p>The site is under construction.</p>
-      </Panel>
-    </main>
+    <SiteShell
+      header={{ brand: 'Zincintic', links: LINKS, current: '/' }}
+      footer={{ left: 'Zincintic', right: 'Built with Arwes' }}
+    >
+      <Head>
+        <title>Zincintic: a sci-fi dungeon study game for students</title>
+        <meta
+          name="description"
+          content="How a study game can help high school and college students focus, take breaks and keep a regular study habit."
+        />
+      </Head>
+      <HomeHero />
+      <Benefits />
+    </SiteShell>
   );
 }
