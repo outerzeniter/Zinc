@@ -1,0 +1,24 @@
+.root {
+  margin: 0 0 1.5rem;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow:
+    0 0 14px color-mix(in srgb, var(--color-heading) 55%, transparent),
+    0 0 48px color-mix(in srgb, var(--color-heading) 40%, transparent);
+  text-wrap: balance;
+}
+
+h1.root {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+h2.root {
+  color: var(--color-heading-pale);
+  font-size: clamp(1.5rem, 3.5vw, 2.125rem);
+}
+
+h3.root {
+  font-size: 1.25rem;
+}

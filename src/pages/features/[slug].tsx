@@ -2,6 +2,9 @@ import type { GetStaticPaths, GetStaticProps } from 'next';
 import Head from 'next/head';
 import { FeaturePage } from '@/components/features/FeaturePage';
 import { features, type Feature } from '@/content/features';
+import { SiteShell } from '@/ui';
+
+const featuresHref = `/features/${features[0].slug}/`;
 
 interface Props {
   feature: Feature;
@@ -24,8 +27,17 @@ export default function FeatureRoute({ feature }: Props) {
         <title>{`${feature.title} | Zinc`}</title>
         <meta name="description" content={feature.intro} />
       </Head>
-      {/* The key restarts the entrance animations when switching features. */}
-      <FeaturePage key={feature.slug} feature={feature} features={features} />
+      <SiteShell
+        header={{
+          brand: 'Zinc',
+          links: [{ label: 'Features', href: featuresHref }],
+          current: featuresHref,
+        }}
+        footer={{ left: 'Zinc' }}
+      >
+        {/* The key restarts the entrance animations when switching features. */}
+        <FeaturePage key={feature.slug} feature={feature} features={features} />
+      </SiteShell>
     </>
   );
 }

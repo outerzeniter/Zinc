@@ -1,10 +1,24 @@
+/*
+ * The shared look. Every value marked "guess" was picked by eye from the style
+ * reference and is safe to change here; nothing else hard-codes it except the
+ * dot color in SiteBackground.tsx, which is drawn on a canvas.
+ */
 :root {
-  color-scheme: dark;
-  --color-bg: #020a0d;
-  --color-surface: hsl(185 75% 50% / 0.08);
-  --color-line: hsl(185 85% 55%);
-  --color-heading: hsl(185 85% 75%);
-  --color-text: hsl(185 25% 78%);
+  --color-bg: #050a06; /* guess */
+  --color-bar: rgb(3 14 6 / 0.88); /* guess */
+  --color-heading: #2fe044; /* guess: headlines, links, glow */
+  --color-heading-pale: #d9ffe0; /* guess: section headlines, over a green glow */
+  --color-muted: #7fc98a; /* guess: small text on dark */
+  --color-surface: color-mix(in srgb, var(--color-heading) 6%, transparent); /* guess: panel fill */
+  --color-line: #14702a; /* guess: thin frame lines */
+  --color-accent: #c5e02d; /* guess: buttons, current page */
+  --color-text: #dcebdd; /* guess: body text */
+  --font-heading: 'Oxanium Variable', 'Oxanium', sans-serif; /* guess */
+  --font-body: 'Chakra Petch', sans-serif; /* guess */
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+  --page-width: 72rem;
+  /* Lines full-width bars up with the centred page column. */
+  --page-inset: max(var(--page-gutter), calc((100% - var(--page-width)) / 2 + var(--page-gutter)));
 }
 
 *,
@@ -13,12 +27,26 @@
   box-sizing: border-box;
 }
 
+html {
+  color-scheme: dark;
+  background: var(--color-bg);
+}
+
 body {
   margin: 0;
-  background: var(--color-bg);
   color: var(--color-text);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
   line-height: 1.6;
+}
+
+a {
+  color: var(--color-heading);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 h1 {

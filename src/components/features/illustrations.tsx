@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 
 // Original line art. Colours come from `currentColor` and the accent variable,
 // so the illustrations follow the theme.
-const accent = 'var(--look-accent)';
+const accent = 'var(--color-accent)';
 
 const Orbit = (): ReactElement => (
   <svg viewBox="0 0 400 320" fill="none" stroke="currentColor">
