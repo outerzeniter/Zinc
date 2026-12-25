@@ -21,7 +21,23 @@ npm run typecheck
 
 - `src/pages/`: one file per route (Next.js Pages Router).
 - `src/ui/`: visual components. This is the only place that imports Arwes.
-- `src/styles/globals.css`: colours and base styles.
+- `src/styles/globals.css`: colours, fonts and base styles. Values marked "guess"
+  were picked by eye.
+- `/style-guide/`: a sample page that shows every shared piece.
+
+## Building a page
+
+Wrap the page in `SiteShell`, which adds the background, header and footer:
+
+```tsx
+<SiteShell header={{ brand: 'Zinc', links, current: '/' }} footer={{ left: 'Zinc' }}>
+  <GlowHeading>Headline</GlowHeading>
+  <CutButton href="/somewhere/">Go</CutButton>
+</SiteShell>
+```
+
+Pass `useReducedMotion()` as `disabled` to any Arwes `Animator` you add, so
+visitors who prefer reduced motion see the finished state right away.
 
 ## Constraints
 
