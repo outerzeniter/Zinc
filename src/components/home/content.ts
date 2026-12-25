@@ -1,3 +1,6 @@
+import type { CircuitStep } from '@/components/circuit/CircuitMap';
+import type { IllustrationName } from '@/components/features/illustrations';
+
 /**
  * All home page copy lives here.
  *
@@ -7,14 +10,119 @@ export const homeContent = {
   gameName: 'Zincintic',
   tagline: 'Turn study time into a dungeon run',
   pitch:
-    'A sci-fi dungeon study game in the making, for high school and college students. The idea: put your phone down, focus on your work, and go deeper with every session.',
+    'A sci-fi dungeon study game in the making, for high school and college students. The idea: put your phone down, focus on your work, and go deeper with every session. Study opens the next room. Then you get about 10 minutes to fight and upgrade.',
   download: {
     label: 'Download coming soon',
     // PLACEHOLDER: set this to the download link once the game is out, and
     // change the label. The button stays disabled while it is empty.
     href: '',
   },
-  secondaryAction: { label: 'See the benefits', href: '#benefits' },
+  secondaryAction: { label: 'Walk the Circuit', href: '#circuit' },
+};
+
+type StepContent = {
+  /** Short name in the row of steps. */
+  label: string;
+  /** How long the step takes in the planned game. */
+  time: string;
+  title: string;
+  text: string;
+  /** Button that moves on to the next step. */
+  action: string;
+};
+
+export const circuitContent = {
+  headline: 'Study opens the door',
+  intro:
+    'The dungeon is a Circuit: a loop of locked rooms. Studying is the only way to open one. What waits inside is your break.',
+  steps: {
+    study: {
+      label: 'Study',
+      time: 'You set the timer',
+      title: 'Charge the door',
+      text: 'Pick one task, start the timer and put your phone down. Your focus sends power to the locked room.',
+      action: 'Finish studying',
+    },
+    open: {
+      label: 'Open',
+      time: 'Break starts',
+      title: 'The lock gives way',
+      text: 'Session done, room open. No charge, no entry, so there is no skipping ahead to the fun part.',
+      action: 'Enter the room',
+    },
+    fight: {
+      label: 'Fight',
+      time: 'About 10 minutes',
+      title: 'Clear the room',
+      text: 'Take on the machine guarding this part of the Circuit. A fight is short enough to finish in one break.',
+      action: 'Win the fight',
+    },
+    upgrade: {
+      label: 'Upgrade',
+      time: 'Same break',
+      title: 'Spend your loot',
+      text: 'Improve your weapon, armor or tools with what you found. Then the next door is waiting, and it needs power.',
+      action: 'Study for the next room',
+    },
+  } satisfies Record<CircuitStep, StepContent>,
+  /** Replaces the last step once the boss room is cleared. */
+  finish: {
+    title: 'Circuit complete',
+    text: 'The boss is down and every room has power. Spend your loot, then take your stronger explorer into a new Circuit.',
+    action: 'Start a new Circuit',
+  },
+  note: 'This is a preview of the plan, not the game itself.',
+  more: { label: 'More about the Circuit', href: '/features/the-circuit/' },
+};
+
+type GameFeature = {
+  title: string;
+  text: string;
+  illustration: IllustrationName;
+  more: { label: string; href: string };
+};
+
+export const gameFeaturesContent = {
+  headline: 'Planned for your explorer',
+  intro: 'Study tools you may know from other apps, rebuilt as parts of a role-playing game.',
+  items: [
+    {
+      title: 'Run modes',
+      text: 'One long charge, a chain of short ones, or a run with friends. Pick what suits today’s work.',
+      illustration: 'modes',
+      more: { label: 'Compare run modes', href: '/features/run-modes/' },
+    },
+    {
+      title: 'Party raids',
+      text: 'Study at the same time as your friends and power up a dead sector together.',
+      illustration: 'party',
+      more: { label: 'See party raids', href: '/features/run-modes/#party' },
+    },
+    {
+      title: 'AI navigator',
+      text: 'Tell it what is due. It suggests what to study first and plots your route through the rooms.',
+      illustration: 'route',
+      more: { label: 'Meet the navigator', href: '/features/mission-board/#navigator' },
+    },
+    {
+      title: 'Bounties',
+      text: 'Daily and weekly study goals that pay out in loot.',
+      illustration: 'bounties',
+      more: { label: 'Read the bounties', href: '/features/mission-board/#bounties' },
+    },
+    {
+      title: 'Run log',
+      text: 'See when you studied, for how long and on which subject.',
+      illustration: 'log',
+      more: { label: 'Open the run log', href: '/features/mission-board/#run-log' },
+    },
+    {
+      title: 'Loot and creatures',
+      text: 'Find gear, build your loadout and fill a codex with the creatures you meet.',
+      illustration: 'creatures',
+      more: { label: 'Browse the loot', href: '/features/loot/' },
+    },
+  ] satisfies GameFeature[],
 };
 
 export type Benefit = {

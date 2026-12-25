@@ -1,0 +1,99 @@
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-heading);
+  stroke-linejoin: round;
+}
+
+.wire {
+  stroke: var(--color-line);
+  stroke-width: 3;
+  stroke-dasharray: 3 6;
+}
+
+.wire[data-live='true'] {
+  stroke: var(--color-heading);
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 4px var(--color-heading));
+}
+
+.chip {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 2;
+}
+
+.icon {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: appear 0.4s ease-out;
+}
+
+.walls {
+  fill: var(--color-bg);
+  stroke-width: 2;
+  transition: fill 0.3s;
+}
+
+.mark {
+  stroke-width: 2.5;
+}
+
+.room[data-state='locked'] {
+  stroke: var(--color-line);
+}
+
+.room[data-state='cleared'] .walls {
+  fill: color-mix(in srgb, var(--color-heading) 25%, var(--color-bg));
+}
+
+.room[data-state='charging'],
+.room[data-state='open'] {
+  stroke: var(--color-accent);
+}
+
+.room[data-state='charging'] .walls {
+  stroke-dasharray: 8 5;
+  animation: charge 1.2s linear infinite;
+}
+
+.room[data-state='open'] .walls {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 8px var(--color-accent));
+}
+
+.number {
+  fill: var(--color-accent);
+  stroke: none;
+  font: 700 22px var(--font-heading);
+}
+
+.room[data-state='open'] .number {
+  fill: var(--color-bg);
+}
+
+@keyframes charge {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .room[data-state='charging'] .walls {
+    animation: none;
+  }
+
+  .walls {
+    transition: none;
+  }
+}

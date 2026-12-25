@@ -58,6 +58,140 @@ const breaks = {
  */
 export const features: Feature[] = [
   {
+    slug: 'the-circuit',
+    title: 'The Circuit',
+    intro: 'A loop of locked rooms that only studying can open. Each room you open is a break of about 10 minutes, with a fight and an upgrade inside.',
+    sections: [
+      {
+        id: 'locked-rooms',
+        layout: 'split',
+        heading: 'Every door runs on focus',
+        illustration: 'circuit',
+        body: [
+          'The plan for Zincintic is a dungeon wired like a circuit board. Every room starts locked and without power.',
+          'Finish a study session and the next room gets its charge. There will be no other way in, so the study always comes before the game.',
+        ],
+      },
+      {
+        id: 'the-break',
+        layout: 'split',
+        heading: 'A fight that fits in a break',
+        illustration: 'duel',
+        illustrationSide: 'right',
+        body: [
+          'Behind each door is one short fight against a machine that guards the Circuit.',
+          'A room is meant to take about 10 minutes from door to upgrade. Then the next door is locked, which is your cue to go back to work.',
+        ],
+      },
+      {
+        id: 'upgrade',
+        layout: 'columns',
+        heading: 'Leave stronger than you came in',
+        illustration: 'upgrade',
+        columns: [
+          { title: 'Weapon', body: ['Hit harder, so the next room is easier to clear.'] },
+          { title: 'Armor', body: ['Take more hits before you have to retreat.'] },
+          { title: 'Tools', body: ['Bring something new to try, such as a drone or a shield.'] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'run-modes',
+    title: 'Run Modes',
+    intro: 'Some work needs one long stretch and some goes better in short bursts. Zincintic will have a run for each, alone or with friends.',
+    sections: [
+      {
+        id: 'modes',
+        layout: 'columns',
+        heading: 'Three ways to charge a door',
+        illustration: 'modes',
+        columns: [
+          { title: 'Deep run', body: ['One timer, one long session, one room. Good for an essay or a problem set.'] },
+          { title: 'Pulse run', body: ['Shorter sessions in a row, Pomodoro style. Each pulse opens a room for your break.'] },
+          { title: 'Party run', body: ['Start a timer with friends. Everyone studies, and everyone’s focus counts.'] },
+        ],
+      },
+      {
+        id: 'party',
+        layout: 'split',
+        heading: 'Raid a dead sector together',
+        illustration: 'party',
+        body: [
+          'Some parts of the Circuit will be too big for one explorer. A party will share the job, with each study session bringing back a little more power.',
+          'When the whole sector is lit, the party takes on its boss together.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mission-board',
+    title: 'Mission Board',
+    intro: 'The place to plan before a run and look back after it: a navigator, bounties and a log of your study time.',
+    sections: [
+      {
+        id: 'navigator',
+        layout: 'split',
+        heading: 'A navigator for your to-do list',
+        illustration: 'route',
+        body: [
+          'The navigator is a planned AI companion. Give it your assignments and due dates, and it will suggest what to tackle first.',
+          'Each task becomes a room on your route. You can change the order whenever you like.',
+        ],
+      },
+      {
+        id: 'bounties',
+        layout: 'split',
+        heading: 'Study goals that pay in loot',
+        illustration: 'bounties',
+        illustrationSide: 'right',
+        body: [
+          'Daily bounties will be small, such as finishing two sessions today. Weekly ones will ask for more, such as studying on four different days.',
+          'Complete one and collect parts for your next upgrade.',
+        ],
+      },
+      {
+        id: 'run-log',
+        layout: 'columns',
+        heading: 'A log of every run',
+        illustration: 'log',
+        columns: [
+          { title: 'Time', body: ['See how long you studied each day and each week.'] },
+          { title: 'Subjects', body: ['Tag your runs and find the class you have been avoiding.'] },
+          { title: 'Rooms', body: ['Look back at the doors you opened and what you beat behind them.'] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'loot',
+    title: 'Loot & Creatures',
+    intro: 'Every room you open can hold something to keep, from spare parts to creatures that have made the Circuit their home.',
+    sections: [
+      {
+        id: 'codex',
+        layout: 'split',
+        heading: 'Fill the creature codex',
+        illustration: 'creatures',
+        body: [
+          'Not everything in the dungeon wants a fight. Some creatures can be found, scanned and added to your codex.',
+          'Each sector will have its own, so there is a reason to explore more of the Circuit.',
+        ],
+      },
+      {
+        id: 'loadout',
+        layout: 'split',
+        heading: 'Build your loadout',
+        illustration: 'upgrade',
+        illustrationSide: 'right',
+        body: [
+          'Fights will drop gear and parts. Equip what suits you and use the rest for upgrades.',
+          'All of it traces back to time you spent studying. The gear is a record of the work.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'focus-sessions',
     title: 'Focus Sessions',
     intro: 'Pick one thing to study, start a timer and put the phone down. Zincintic is a planned study game built around that habit.',
@@ -69,7 +203,7 @@ export const features: Feature[] = [
         illustration: 'orbit',
         body: [
           'Homework can be easier to start when it has a clear beginning and end. A session gives you both: one task and one timer.',
-          'The plan for Zincintic: while the timer runs, your explorer moves deeper into the dungeon, one room per session.',
+          'The plan for Zincintic: while the timer runs, your focus charges the next door in the dungeon. Each session opens one room.',
         ],
       },
       {
@@ -80,7 +214,7 @@ export const features: Feature[] = [
         illustrationSide: 'right',
         body: [
           'There is no perfect timer. In a 2025 study of 94 university students, fixed Pomodoro breaks, flexible breaks and self-chosen breaks led to similar productivity.',
-          'In Zincintic, you will set the length of each run and each rest stop yourself.',
+          'In Zincintic, the room you open is your break. Rooms are planned to last about 10 minutes, and you will set the length of each run and each rest stop yourself.',
         ],
         source: breaks,
       },

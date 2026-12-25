@@ -1,0 +1,42 @@
+.section {
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+
+.intro {
+  max-width: 42rem;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stretch each frame so a row of panels lines up. */
+.list > li {
+  display: grid;
+}
+
+.art {
+  max-width: 13rem;
+  margin: 0 auto 1.25rem;
+  color: var(--color-heading);
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.title {
+  margin-bottom: 0.75rem;
+}
+
+.more {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
