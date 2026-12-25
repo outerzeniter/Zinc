@@ -20,6 +20,8 @@ npm run typecheck
 ## Where things live
 
 - `src/pages/`: one file per route (Next.js Pages Router).
+- `src/components/home/`: the home page. Its text and button links are in
+  `content.ts`.
 - `src/ui/`: visual components. This is the only place that imports Arwes.
 - `src/styles/globals.css`: colours, fonts and base styles. Values marked "guess"
   were picked by eye.

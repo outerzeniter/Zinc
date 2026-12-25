@@ -1,12 +1,18 @@
-import { Panel } from '@/ui';
+import { HomeHero } from '@/components/home/HomeHero';
+import { SiteShell } from '@/ui';
+
+const LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Style guide', href: '/style-guide/' },
+];
 
 export default function HomePage() {
   return (
-    <main className="placeholder">
-      <Panel>
-        <h1>Zinc</h1>
-        <p>The site is under construction.</p>
-      </Panel>
-    </main>
+    <SiteShell
+      header={{ brand: 'Zinc', links: LINKS, current: '/' }}
+      footer={{ left: 'Zinc', right: 'Built with Arwes' }}
+    >
+      <HomeHero />
+    </SiteShell>
   );
 }

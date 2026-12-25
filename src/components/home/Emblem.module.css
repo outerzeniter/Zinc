@@ -1,0 +1,64 @@
+.emblem {
+  --emblem-color: var(--color-heading);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.halo {
+  fill: var(--emblem-color);
+  opacity: 0.07;
+  filter: blur(30px);
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--emblem-color);
+  stroke-width: 1.5;
+  opacity: 0.4;
+}
+
+.electron {
+  fill: var(--emblem-color);
+}
+
+.core {
+  fill: var(--emblem-color);
+  filter: drop-shadow(0 0 10px var(--emblem-color));
+}
+
+.shell {
+  transform-origin: 0 0;
+  animation: orbit 60s linear infinite;
+}
+
+.shell1 {
+  animation-duration: 24s;
+}
+
+.shell2 {
+  animation-duration: 48s;
+  animation-direction: reverse;
+}
+
+.shell3 {
+  animation-duration: 90s;
+}
+
+.shell4 {
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    animation: none;
+  }
+}
