@@ -25,3 +25,8 @@
   color: var(--color-muted);
   font-size: 0.9rem;
 }
+
+.more {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
