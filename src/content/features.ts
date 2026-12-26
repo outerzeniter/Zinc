@@ -1,5 +1,5 @@
 import type { IllustrationName } from '@/components/features/illustrations';
-import type { WeaponName } from '@/components/features/weapons';
+import { codex, type CodexSection } from './codex';
 
 interface SectionBase {
   /** Anchor id. Keep it unique within a feature. */
@@ -50,16 +50,10 @@ export interface SessionClassesSection extends SectionBase {
   classes: SessionClass[];
 }
 
-export interface WeaponClass {
-  title: string;
-  body: string;
-  weapons: { name: string; art: WeaponName }[];
-}
-
-/** Codex pages, one for each kind of weapon. */
-export interface WeaponsSection extends SectionBase {
-  layout: 'weapons';
-  classes: WeaponClass[];
+/** The item codex, with a tab for each of its sections. */
+export interface ItemCodexSection extends SectionBase {
+  layout: 'codex';
+  sections: CodexSection[];
 }
 
 export type FeatureSection =
@@ -67,7 +61,7 @@ export type FeatureSection =
   | ColumnsSection
   | CardsSection
   | SessionClassesSection
-  | WeaponsSection;
+  | ItemCodexSection;
 
 export interface Feature {
   /** URL segment: /features/<slug>/ */
@@ -135,15 +129,11 @@ export const features: Feature[] = [
         ],
       },
       {
-        id: 'upgrade',
-        layout: 'columns',
+        id: 'codex',
+        layout: 'codex',
         heading: 'Leave stronger than you came in',
-        illustration: 'upgrade',
-        columns: [
-          { title: 'Weapon', body: ['Hit harder, so the next room is easier to clear.'] },
-          { title: 'Armor', body: ['Take more hits before you have to retreat.'] },
-          { title: 'Tools', body: ['Bring something new to try, such as a drone or a shield.'] },
-        ],
+        lead: 'Loot from every fight goes into your codex. Weapons, armor and tools each get a section, and anything in it can be equipped and upgraded before the next door.',
+        sections: codex,
       },
     ],
   },
@@ -229,69 +219,14 @@ export const features: Feature[] = [
     intro: 'Every room you open can hold something to keep, from swords and bows to creatures that have made the Circuit their home.',
     sections: [
       {
-        id: 'weapons',
-        layout: 'weapons',
-        heading: 'A codex page for every weapon',
-        lead: 'Each weapon you find will be added to your codex under its class. These are the first ideas for what to collect.',
-        classes: [
-          {
-            title: 'Swords',
-            body: 'Balanced and quick. A good first pick.',
-            weapons: [
-              { name: 'Arc Blade', art: 'arcBlade' },
-              { name: 'Fuse Saber', art: 'fuseSaber' },
-              { name: 'Splitwire', art: 'splitwire' },
-            ],
-          },
-          {
-            title: 'Spears',
-            body: 'Long reach, so you can strike and stay safe.',
-            weapons: [
-              { name: 'Live Wire', art: 'liveWire' },
-              { name: 'Long Probe', art: 'longProbe' },
-              { name: 'Trident Node', art: 'tridentNode' },
-            ],
-          },
-          {
-            title: 'Bows',
-            body: 'Slow to draw, strong from across the room.',
-            weapons: [
-              { name: 'Volt Bow', art: 'voltBow' },
-              { name: 'Coil Crossbow', art: 'coilCrossbow' },
-              { name: 'Relay Bow', art: 'relayBow' },
-            ],
-          },
-          {
-            title: 'Hammers',
-            body: 'Heavy swings that break through armor.',
-            weapons: [
-              { name: 'Ground Hammer', art: 'groundHammer' },
-              { name: 'Piston Maul', art: 'pistonMaul' },
-              { name: 'Breaker', art: 'breaker' },
-            ],
-          },
-          {
-            title: 'Daggers',
-            body: 'Short and very fast, for getting in close.',
-            weapons: [
-              { name: 'Short Pin', art: 'shortPin' },
-              { name: 'Twin Shards', art: 'twinShards' },
-              { name: 'Solder Knife', art: 'solderKnife' },
-            ],
-          },
-          {
-            title: 'Blasters',
-            body: 'Steady shots that need time to recharge.',
-            weapons: [
-              { name: 'Spark Pistol', art: 'sparkPistol' },
-              { name: 'Rail Rifle', art: 'railRifle' },
-              { name: 'Capacitor Cannon', art: 'capacitorCannon' },
-            ],
-          },
-        ],
+        id: 'codex',
+        layout: 'codex',
+        heading: 'A codex page for every item',
+        lead: 'Everything you find will be added to your codex under its class. These are the first ideas for what to collect.',
+        sections: codex,
       },
       {
-        id: 'codex',
+        id: 'creatures',
         layout: 'split',
         heading: 'Fill the creature codex',
         illustration: 'creatures',

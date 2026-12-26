@@ -118,11 +118,12 @@ export const gameFeaturesContent = {
     },
     {
       title: 'Loot and creatures',
-      text: 'Collect swords, spears, bows and more, and fill a codex with weapons and creatures.',
+      text: 'Collect weapons, armor and tools, and fill a codex with everything you find.',
       illustration: 'creatures',
       more: { label: 'Browse the loot', href: '/features/loot/' },
     },
   ] satisfies GameFeature[],
+  roadmap: { label: 'See the roadmap', href: '/roadmap/' },
 };
 
 export type Benefit = {

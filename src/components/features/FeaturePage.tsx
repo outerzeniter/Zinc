@@ -3,8 +3,8 @@ import { useEffect, useRef } from 'react';
 import type { Feature, FeatureSection } from '@/content/features';
 import { GlowHeading, Panel, Reveal, RevealItem, useReducedMotion } from '@/ui';
 import { illustrations, type IllustrationName } from './illustrations';
+import { Codex } from './Codex';
 import { SessionClasses } from './SessionClasses';
-import { WeaponCodex } from './WeaponCodex';
 import styles from './FeaturePage.module.css';
 
 function Paragraphs({ items }: { items: string[] }) {
@@ -88,10 +88,10 @@ function SectionContent({ section }: { section: FeatureSection }) {
           <SessionClasses classes={section.classes} />
         </RevealItem>
       );
-    case 'weapons':
+    case 'codex':
       return (
         <RevealItem disabled={still}>
-          <WeaponCodex classes={section.classes} />
+          <Codex sections={section.sections} />
         </RevealItem>
       );
   }
