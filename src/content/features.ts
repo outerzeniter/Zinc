@@ -1,4 +1,5 @@
 import type { IllustrationName } from '@/components/features/illustrations';
+import type { ItemName } from '@/components/features/items';
 import { codex, type CodexSection } from './codex';
 
 interface SectionBase {
@@ -50,6 +51,17 @@ export interface SessionClassesSection extends SectionBase {
   classes: SessionClass[];
 }
 
+/** One sample item for each kind of gear, linked to its section of the codex. */
+export interface GearSection extends SectionBase {
+  layout: 'gear';
+  gear: {
+    title: string;
+    body: string;
+    item: { name: string; art: ItemName };
+    more: { label: string; href: string };
+  }[];
+}
+
 /** The item codex, with a tab for each of its sections. */
 export interface ItemCodexSection extends SectionBase {
   layout: 'codex';
@@ -61,6 +73,7 @@ export type FeatureSection =
   | ColumnsSection
   | CardsSection
   | SessionClassesSection
+  | GearSection
   | ItemCodexSection;
 
 export interface Feature {
@@ -129,11 +142,30 @@ export const features: Feature[] = [
         ],
       },
       {
-        id: 'codex',
-        layout: 'codex',
+        id: 'gear',
+        layout: 'gear',
         heading: 'Leave stronger than you came in',
-        lead: 'Loot from every fight goes into your codex. Weapons, armor and tools each get a section, and anything in it can be equipped and upgraded before the next door.',
-        sections: codex,
+        lead: 'Every fight drops loot. Equip it, upgrade it and take it through the next door.',
+        gear: [
+          {
+            title: 'Weapons',
+            body: 'Hit harder, so the next room is easier to clear.',
+            item: { name: 'Arc Blade', art: 'arcBlade' },
+            more: { label: 'See all weapons', href: '/features/loot/#weapons' },
+          },
+          {
+            title: 'Armor',
+            body: 'Take more hits before you have to retreat.',
+            item: { name: 'Plated Vest', art: 'platedVest' },
+            more: { label: 'See all armor', href: '/features/loot/#armor' },
+          },
+          {
+            title: 'Tools',
+            body: 'Bring something new to try, such as a drone or a shield.',
+            item: { name: 'Scout Drone', art: 'scoutDrone' },
+            more: { label: 'See all tools', href: '/features/loot/#tools' },
+          },
+        ],
       },
     ],
   },

@@ -4,7 +4,9 @@ import type { Feature, FeatureSection } from '@/content/features';
 import { GlowHeading, Panel, Reveal, RevealItem, useReducedMotion } from '@/ui';
 import { illustrations, type IllustrationName } from './illustrations';
 import { Codex } from './Codex';
+import { Item } from './items';
 import { SessionClasses } from './SessionClasses';
+import art from './art.module.css';
 import styles from './FeaturePage.module.css';
 
 function Paragraphs({ items }: { items: string[] }) {
@@ -87,6 +89,30 @@ function SectionContent({ section }: { section: FeatureSection }) {
         <RevealItem disabled={still}>
           <SessionClasses classes={section.classes} />
         </RevealItem>
+      );
+    case 'gear':
+      return (
+        <div className={styles.cards}>
+          {section.gear.map(({ title, body, item, more }) => (
+            <RevealItem key={title} disabled={still} className={styles.card}>
+              <Panel>
+                <figure className={styles.gear}>
+                  <div className={art.float}>
+                    <Item name={item.art} />
+                  </div>
+                  <figcaption>{item.name}</figcaption>
+                </figure>
+                <GlowHeading as="h3" className={styles.cardTitle}>
+                  {title}
+                </GlowHeading>
+                <p>{body}</p>
+                <p className={styles.more}>
+                  <Link href={more.href}>{more.label}</Link>
+                </p>
+              </Panel>
+            </RevealItem>
+          ))}
+        </div>
       );
     case 'codex':
       return (

@@ -58,10 +58,10 @@ visitors who prefer reduced motion see the finished state right away.
 ## Adding a feature page
 
 Add an entry to `src/content/features.ts`. It becomes a page at
-`/features/<slug>/` and a tab on every feature page. Sections come in five
+`/features/<slug>/` and a tab on every feature page. Sections come in six
 layouts: `split` (illustration beside text), `columns` (illustration above text
 columns), `cards` (framed cards with an illustration each), `sessionClasses` (the
-session length slider) and `codex` (the item codex, from `src/content/codex.ts`).
+session length slider), `gear` (sample items that link to the codex) and `codex` (the item codex, from `src/content/codex.ts`).
 
 Illustrations are listed in `src/components/features/illustrations.tsx` and
 items in `items.tsx` beside it. Shared movement for both is in

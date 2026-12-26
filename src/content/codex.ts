@@ -1,6 +1,8 @@
 import type { ItemName } from '@/components/features/items';
 
 export interface CodexSection {
+  /** Used in links, such as /features/loot/#armor. */
+  id: string;
   /** Shown on the section's tab. */
   title: string;
   body: string;
@@ -13,6 +15,7 @@ export interface CodexSection {
  */
 export const codex: CodexSection[] = [
   {
+    id: 'weapons',
     title: 'Weapons',
     body: 'Your weapon sets how you fight. Upgrades add damage and unlock a second attack.',
     classes: [
@@ -73,6 +76,7 @@ export const codex: CodexSection[] = [
     ],
   },
   {
+    id: 'armor',
     title: 'Armor',
     body: 'Armor keeps you in the fight. Upgrades let you take more hits before you have to retreat.',
     classes: [
@@ -115,6 +119,7 @@ export const codex: CodexSection[] = [
     ],
   },
   {
+    id: 'tools',
     title: 'Tools',
     body: 'Tools change what you can do in a room. Upgrades make them last longer and recharge faster.',
     classes: [

@@ -156,6 +156,26 @@
   height: auto;
 }
 
+.gear {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.gear svg {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  margin: 0 auto 0.5rem;
+  color: var(--color-heading);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-heading) 45%, transparent));
+}
+
+.more {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
 .cardTitle {
   margin-bottom: 0.5rem;
 }

@@ -6,6 +6,8 @@
 }
 
 .tabs button {
+  /* Leaves the heading in view when a link jumps to a tab. */
+  scroll-margin-top: 15rem;
   min-height: 2.75rem;
   padding: 0 1.5rem;
   border: 1px solid var(--color-line);
