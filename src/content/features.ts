@@ -1,10 +1,12 @@
 import type { IllustrationName } from '@/components/features/illustrations';
+import type { WeaponName } from '@/components/features/weapons';
 
 interface SectionBase {
   /** Anchor id. Keep it unique within a feature. */
   id: string;
   heading: string;
-  illustration: IllustrationName;
+  /** Short introduction, centred under the heading. */
+  lead?: string;
   /** Research behind the section, linked under it. Add one for any claim about studying. */
   source?: { label: string; href: string };
 }
@@ -12,8 +14,11 @@ interface SectionBase {
 /** Illustration on one side, paragraphs on the other. */
 export interface SplitSection extends SectionBase {
   layout: 'split';
+  illustration: IllustrationName;
   /** One string per paragraph. */
   body: string[];
+  /** Numbered steps, shown under the paragraphs. */
+  steps?: { title: string; body: string }[];
   /** Side the illustration sits on for wide screens. Defaults to "left". */
   illustrationSide?: 'left' | 'right';
 }
@@ -21,10 +26,48 @@ export interface SplitSection extends SectionBase {
 /** Illustration centred above two to four short text columns. */
 export interface ColumnsSection extends SectionBase {
   layout: 'columns';
+  illustration: IllustrationName;
   columns: { title: string; body: string[] }[];
 }
 
-export type FeatureSection = SplitSection | ColumnsSection;
+/** Framed cards side by side, each with its own illustration. */
+export interface CardsSection extends SectionBase {
+  layout: 'cards';
+  cards: { title: string; tag?: string; body: string; illustration: IllustrationName }[];
+}
+
+export interface SessionClass {
+  name: string;
+  /** Shortest session in this class, in minutes. It ends where the next one starts. */
+  from: number;
+  body: string;
+}
+
+/** A slider that shows which class a session length falls into. */
+export interface SessionClassesSection extends SectionBase {
+  layout: 'sessionClasses';
+  /** Shortest first. */
+  classes: SessionClass[];
+}
+
+export interface WeaponClass {
+  title: string;
+  body: string;
+  weapons: { name: string; art: WeaponName }[];
+}
+
+/** Codex pages, one for each kind of weapon. */
+export interface WeaponsSection extends SectionBase {
+  layout: 'weapons';
+  classes: WeaponClass[];
+}
+
+export type FeatureSection =
+  | SplitSection
+  | ColumnsSection
+  | CardsSection
+  | SessionClassesSection
+  | WeaponsSection;
 
 export interface Feature {
   /** URL segment: /features/<slug>/ */
@@ -48,6 +91,14 @@ const breaks = {
   label: 'Smits, Wenzel & de Bruin (2025), break-taking techniques among students',
   href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/',
 };
+
+/** Change a class's `from` to move the line between it and the one before. */
+const sessionClasses: SessionClass[] = [
+  { name: 'Spark', from: 0, body: 'A quick burst. Enough to review notes and open a small room.' },
+  { name: 'Charge', from: 25, body: 'The standard session. Opens a regular room on the Circuit.' },
+  { name: 'Surge', from: 50, body: 'A deep stretch of work. Opens a tougher room with better loot.' },
+  { name: 'Overload', from: 90, body: 'The longest class, for big projects. Opens an elite room.' },
+];
 
 /**
  * Every entry becomes a page at /features/<slug>/ and a tab in the bar at the
@@ -99,8 +150,15 @@ export const features: Feature[] = [
   {
     slug: 'run-modes',
     title: 'Run Modes',
-    intro: 'Some work needs one long stretch and some goes better in short bursts. Zincintic will have a run for each, alone or with friends.',
+    intro: 'Some work needs one long stretch and some goes better in short bursts. Set any time you like, and play alone or with friends.',
     sections: [
+      {
+        id: 'any-time',
+        layout: 'sessionClasses',
+        heading: 'Pick any time. It sets your class.',
+        lead: 'You will be able to study for as long as you choose. Pass a mark and the session moves up a class, which changes the kind of room it opens. Move the slider to try it.',
+        classes: sessionClasses,
+      },
       {
         id: 'modes',
         layout: 'columns',
@@ -109,17 +167,19 @@ export const features: Feature[] = [
         columns: [
           { title: 'Deep run', body: ['One timer, one long session, one room. Good for an essay or a problem set.'] },
           { title: 'Pulse run', body: ['Shorter sessions in a row, Pomodoro style. Each pulse opens a room for your break.'] },
-          { title: 'Party run', body: ['Start a timer with friends. Everyone studies, and everyone’s focus counts.'] },
+          { title: 'Party run', body: ['Start a timer with friends on the Party Circuit. Everyone’s focus counts.'] },
         ],
       },
       {
         id: 'party',
-        layout: 'split',
-        heading: 'Raid a dead sector together',
-        illustration: 'party',
-        body: [
-          'Some parts of the Circuit will be too big for one explorer. A party will share the job, with each study session bringing back a little more power.',
-          'When the whole sector is lit, the party takes on its boss together.',
+        layout: 'columns',
+        heading: 'Solo and party are separate Circuits',
+        lead: 'Playing with friends will happen on a Circuit of its own. It never connects to the solo one, so studying alone doesn’t mean missing part of your game.',
+        illustration: 'twoCircuits',
+        columns: [
+          { title: 'Solo Circuit', body: ['The complete game for one explorer. Every room, boss and upgrade on it can be reached alone.'] },
+          { title: 'Party Circuit', body: ['A different map with its own rooms and bosses. Friends pool their study sessions to power it up.'] },
+          { title: 'No pressure to switch', body: ['Progress on one never unlocks or blocks the other. Play either, or both.'] },
         ],
       },
     ],
@@ -166,8 +226,70 @@ export const features: Feature[] = [
   {
     slug: 'loot',
     title: 'Loot & Creatures',
-    intro: 'Every room you open can hold something to keep, from spare parts to creatures that have made the Circuit their home.',
+    intro: 'Every room you open can hold something to keep, from swords and bows to creatures that have made the Circuit their home.',
     sections: [
+      {
+        id: 'weapons',
+        layout: 'weapons',
+        heading: 'A codex page for every weapon',
+        lead: 'Each weapon you find will be added to your codex under its class. These are the first ideas for what to collect.',
+        classes: [
+          {
+            title: 'Swords',
+            body: 'Balanced and quick. A good first pick.',
+            weapons: [
+              { name: 'Arc Blade', art: 'arcBlade' },
+              { name: 'Fuse Saber', art: 'fuseSaber' },
+              { name: 'Splitwire', art: 'splitwire' },
+            ],
+          },
+          {
+            title: 'Spears',
+            body: 'Long reach, so you can strike and stay safe.',
+            weapons: [
+              { name: 'Live Wire', art: 'liveWire' },
+              { name: 'Long Probe', art: 'longProbe' },
+              { name: 'Trident Node', art: 'tridentNode' },
+            ],
+          },
+          {
+            title: 'Bows',
+            body: 'Slow to draw, strong from across the room.',
+            weapons: [
+              { name: 'Volt Bow', art: 'voltBow' },
+              { name: 'Coil Crossbow', art: 'coilCrossbow' },
+              { name: 'Relay Bow', art: 'relayBow' },
+            ],
+          },
+          {
+            title: 'Hammers',
+            body: 'Heavy swings that break through armor.',
+            weapons: [
+              { name: 'Ground Hammer', art: 'groundHammer' },
+              { name: 'Piston Maul', art: 'pistonMaul' },
+              { name: 'Breaker', art: 'breaker' },
+            ],
+          },
+          {
+            title: 'Daggers',
+            body: 'Short and very fast, for getting in close.',
+            weapons: [
+              { name: 'Short Pin', art: 'shortPin' },
+              { name: 'Twin Shards', art: 'twinShards' },
+              { name: 'Solder Knife', art: 'solderKnife' },
+            ],
+          },
+          {
+            title: 'Blasters',
+            body: 'Steady shots that need time to recharge.',
+            weapons: [
+              { name: 'Spark Pistol', art: 'sparkPistol' },
+              { name: 'Rail Rifle', art: 'railRifle' },
+              { name: 'Capacitor Cannon', art: 'capacitorCannon' },
+            ],
+          },
+        ],
+      },
       {
         id: 'codex',
         layout: 'split',
@@ -200,33 +322,62 @@ export const features: Feature[] = [
         id: 'one-task',
         layout: 'split',
         heading: 'One task, one run',
-        illustration: 'orbit',
-        body: [
-          'Homework can be easier to start when it has a clear beginning and end. A session gives you both: one task and one timer.',
-          'The plan for Zincintic: while the timer runs, your focus charges the next door in the dungeon. Each session opens one room.',
+        illustration: 'focusTimer',
+        body: ['Homework can be easier to start when it has a clear beginning and end. A session gives you both.'],
+        steps: [
+          { title: 'Pick one task', body: 'One chapter, one problem set, one page of notes.' },
+          { title: 'Set your time', body: 'Any length works.' },
+          { title: 'Put the phone face down', body: 'Your focus charges the next door while the timer runs.' },
+          { title: 'Open the room', body: 'Your break starts, planned to last about 10 minutes.' },
         ],
       },
       {
         id: 'breaks',
-        layout: 'split',
+        layout: 'cards',
         heading: 'Find the breaks that suit you',
-        illustration: 'dungeon',
-        illustrationSide: 'right',
-        body: [
-          'There is no perfect timer. In a 2025 study of 94 university students, fixed Pomodoro breaks, flexible breaks and self-chosen breaks led to similar productivity.',
-          'In Zincintic, the room you open is your break. Rooms are planned to last about 10 minutes, and you will set the length of each run and each rest stop yourself.',
+        lead: 'There is no perfect timer. In a 2025 study of 94 university students, these three ways of taking breaks led to similar productivity. In Zincintic, you will set the length of each run and each rest stop yourself.',
+        cards: [
+          {
+            title: 'Fixed breaks',
+            illustration: 'fixedBreaks',
+            body: 'Pomodoro style. The timer decides when you stop, so you don’t have to.',
+          },
+          {
+            title: 'Flexible breaks',
+            illustration: 'flexibleBreaks',
+            body: 'The length of your break depends on how long you worked before it.',
+          },
+          {
+            title: 'Your own breaks',
+            illustration: 'ownBreaks',
+            body: 'No rule at all. Stop when you feel you need to.',
+          },
         ],
         source: breaks,
       },
       {
         id: 'where-it-fits',
-        layout: 'columns',
+        layout: 'cards',
         heading: 'Where a session fits in your week',
-        illustration: 'layers',
-        columns: [
-          { title: 'Between classes', body: ['Use a short session to go over notes while they are fresh.'] },
-          { title: 'After school or work', body: ['Finish one assignment before you open anything else.'] },
-          { title: 'Before exams', body: ['Split a big subject into sessions, one topic at a time.'] },
+        cards: [
+          {
+            title: 'Between classes',
+            tag: '15 minutes, a Spark',
+            illustration: 'betweenClasses',
+            body: 'Go over your notes while they are fresh.',
+          },
+          {
+            title: 'After school or work',
+            tag: '50 minutes, a Surge',
+            illustration: 'afterSchool',
+            body: 'Finish one assignment before you open anything else.',
+          },
+          {
+            title: 'Before exams',
+            tag: '4 × 25 minutes, four Charges',
+            illustration: 'beforeExams',
+            body: 'Split a big subject into sessions, one topic at a time.',
+          },
         ],
       },
     ],
