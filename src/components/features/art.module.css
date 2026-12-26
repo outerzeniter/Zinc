@@ -1,0 +1,260 @@
+/*
+ * Movement for the line art. Every drawing looks finished without it, because
+ * visitors who prefer reduced motion see the still version. Put a class on an
+ * element that has no `transform` attribute: CSS transforms replace it.
+ *
+ * Blinks stay slower than one a second, to be safe for photosensitive visitors.
+ * Set --delay to put items out of step.
+ */
+.blink,
+.pulse,
+.float,
+.flow,
+.spin,
+.tick,
+.grow,
+.fill,
+.eyes,
+.travel {
+  animation-delay: var(--delay, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.travel {
+  stroke-dasharray: 5 95;
+}
+
+/* The fight. Still pose: mid swing. */
+.arm {
+  transform: rotate(20deg);
+  transform-origin: 138px 132px;
+}
+
+.hit {
+  opacity: 0;
+}
+
+.damage {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blink {
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  .pulse {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .flow {
+    animation: flow 1.6s linear infinite;
+  }
+  .spin {
+    animation: spin 24s linear infinite;
+  }
+  .tick {
+    animation: spin 6s linear infinite;
+  }
+  .grow {
+    transform-origin: bottom;
+    animation: grow 5s ease-in-out infinite;
+  }
+  .fill {
+    transform-origin: left;
+    animation: fill 5s ease-in-out infinite;
+  }
+  .eyes {
+    animation: eyes 4s linear infinite;
+  }
+  .travel {
+    animation: travel 6s linear infinite;
+  }
+  .arm {
+    animation: swing 2.8s infinite;
+  }
+  .lunge {
+    animation: lunge 2.8s ease-in-out infinite;
+  }
+  .recoil {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: recoil 2.8s infinite;
+  }
+  .hit {
+    animation: hit 2.8s infinite;
+  }
+  .damage {
+    animation: damage 14s infinite;
+  }
+
+  /* Delays again, because the shorthand above resets them. */
+  .blink,
+  .pulse,
+  .float,
+  .flow,
+  .spin,
+  .tick,
+  .grow,
+  .fill,
+  .eyes,
+  .travel {
+    animation-delay: var(--delay, 0s);
+  }
+}
+
+@keyframes blink {
+  0%,
+  55%,
+  100% {
+    opacity: 1;
+  }
+  75%,
+  85% {
+    opacity: 0.2;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes grow {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  35%,
+  75% {
+    transform: scaleY(1);
+  }
+}
+@keyframes fill {
+  0% {
+    transform: scaleX(0);
+  }
+  45%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes eyes {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+  35% {
+    transform: rotate(-48deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+  }
+  48%,
+  60% {
+    transform: rotate(56deg);
+  }
+}
+@keyframes lunge {
+  0%,
+  30%,
+  100% {
+    transform: translateX(-8px);
+  }
+  48%,
+  60% {
+    transform: translateX(10px);
+  }
+}
+@keyframes recoil {
+  0%,
+  47%,
+  100% {
+    transform: none;
+  }
+  54% {
+    transform: translateX(3px) rotate(3deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+@keyframes hit {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  49%,
+  56% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+/* One step for each of five swings. */
+@keyframes damage {
+  0%,
+  9% {
+    transform: scaleX(1);
+  }
+  11%,
+  29% {
+    transform: scaleX(0.8);
+  }
+  31%,
+  49% {
+    transform: scaleX(0.6);
+  }
+  51%,
+  69% {
+    transform: scaleX(0.4);
+  }
+  71%,
+  89% {
+    transform: scaleX(0.2);
+  }
+  91%,
+  98% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}

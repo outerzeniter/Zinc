@@ -88,15 +88,15 @@ export const gameFeaturesContent = {
   items: [
     {
       title: 'Run modes',
-      text: 'One long charge, a chain of short ones, or a run with friends. Pick what suits today’s work.',
+      text: 'Study for any length of time. Longer sessions move up a class and open tougher rooms.',
       illustration: 'modes',
       more: { label: 'Compare run modes', href: '/features/run-modes/' },
     },
     {
-      title: 'Party raids',
-      text: 'Study at the same time as your friends and power up a dead sector together.',
+      title: 'Party Circuit',
+      text: 'Team up on a separate Party Circuit. It never touches your solo one, so you can skip it and miss nothing.',
       illustration: 'party',
-      more: { label: 'See party raids', href: '/features/run-modes/#party' },
+      more: { label: 'See how it works', href: '/features/run-modes/#party' },
     },
     {
       title: 'AI navigator',
@@ -118,7 +118,7 @@ export const gameFeaturesContent = {
     },
     {
       title: 'Loot and creatures',
-      text: 'Find gear, build your loadout and fill a codex with the creatures you meet.',
+      text: 'Collect swords, spears, bows and more, and fill a codex with weapons and creatures.',
       illustration: 'creatures',
       more: { label: 'Browse the loot', href: '/features/loot/' },
     },

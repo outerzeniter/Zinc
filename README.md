@@ -58,10 +58,14 @@ visitors who prefer reduced motion see the finished state right away.
 ## Adding a feature page
 
 Add an entry to `src/content/features.ts`. It becomes a page at
-`/features/<slug>/` and a tab on every feature page. Sections come in two
-layouts: `split` (illustration beside text) and `columns` (illustration above
-text columns). Illustrations are listed in
-`src/components/features/illustrations.tsx`.
+`/features/<slug>/` and a tab on every feature page. Sections come in five
+layouts: `split` (illustration beside text), `columns` (illustration above text
+columns), `cards` (framed cards with an illustration each), `sessionClasses` (the
+session length slider) and `weapons` (the weapon codex).
+
+Illustrations are listed in `src/components/features/illustrations.tsx` and
+weapons in `weapons.tsx` beside it. Shared movement for both is in
+`art.module.css`, which stays still for visitors who prefer reduced motion.
 
 ## Constraints
 

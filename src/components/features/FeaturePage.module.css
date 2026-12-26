@@ -80,6 +80,11 @@
   text-align: center;
 }
 
+.lead {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
 .illustration {
   width: 100%;
   max-width: 30rem;
@@ -127,6 +132,70 @@
 .column h3 {
   margin: 0;
   font-size: 1rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+/* Stretch each frame so a row of panels lines up. */
+.card {
+  display: grid;
+}
+
+.cardArt {
+  margin-bottom: 1.25rem;
+  color: var(--color-heading);
+}
+
+.cardArt svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardTitle {
+  margin-bottom: 0.5rem;
+}
+
+.tag {
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font: 700 1.125rem/1 var(--font-heading);
+}
+
+.steps h3 {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 1.0625rem;
 }
 
 .source {

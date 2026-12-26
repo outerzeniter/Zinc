@@ -1,49 +1,113 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import type { Feature, FeatureSection } from '@/content/features';
-import { GlowHeading, Reveal, RevealItem, useReducedMotion } from '@/ui';
-import { illustrations } from './illustrations';
+import { GlowHeading, Panel, Reveal, RevealItem, useReducedMotion } from '@/ui';
+import { illustrations, type IllustrationName } from './illustrations';
+import { SessionClasses } from './SessionClasses';
+import { WeaponCodex } from './WeaponCodex';
 import styles from './FeaturePage.module.css';
 
 function Paragraphs({ items }: { items: string[] }) {
   return items.map((text, index) => <p key={index}>{text}</p>);
 }
 
-function Section({ section }: { section: FeatureSection }) {
+function Illustration({ name }: { name: IllustrationName }) {
   const still = useReducedMotion();
-  const Illustration = illustrations[section.illustration];
-  const illustration = (
+  const Drawing = illustrations[name];
+  return (
     <RevealItem disabled={still} className={styles.illustration}>
-      <Illustration />
+      <Drawing />
     </RevealItem>
   );
+}
+
+function SectionContent({ section }: { section: FeatureSection }) {
+  const still = useReducedMotion();
+
+  switch (section.layout) {
+    case 'split':
+      return (
+        <div className={styles.split} data-side={section.illustrationSide ?? 'left'}>
+          <Illustration name={section.illustration} />
+          <RevealItem disabled={still} className={styles.body}>
+            <Paragraphs items={section.body} />
+            {section.steps && (
+              <ol className={styles.steps}>
+                {section.steps.map(({ title, body }) => (
+                  <li key={title}>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </RevealItem>
+        </div>
+      );
+    case 'columns':
+      return (
+        <>
+          <Illustration name={section.illustration} />
+          <div className={styles.columns}>
+            {section.columns.map((column) => (
+              <RevealItem key={column.title} disabled={still} className={styles.column}>
+                <h3>{column.title}</h3>
+                <Paragraphs items={column.body} />
+              </RevealItem>
+            ))}
+          </div>
+        </>
+      );
+    case 'cards':
+      return (
+        <div className={styles.cards}>
+          {section.cards.map(({ title, tag, body, illustration }) => {
+            const Drawing = illustrations[illustration];
+            return (
+              <RevealItem key={title} disabled={still} className={styles.card}>
+                <Panel>
+                  <div className={styles.cardArt}>
+                    <Drawing />
+                  </div>
+                  <GlowHeading as="h3" className={styles.cardTitle}>
+                    {title}
+                  </GlowHeading>
+                  {tag && <p className={styles.tag}>{tag}</p>}
+                  <p>{body}</p>
+                </Panel>
+              </RevealItem>
+            );
+          })}
+        </div>
+      );
+    case 'sessionClasses':
+      return (
+        <RevealItem disabled={still}>
+          <SessionClasses classes={section.classes} />
+        </RevealItem>
+      );
+    case 'weapons':
+      return (
+        <RevealItem disabled={still}>
+          <WeaponCodex classes={section.classes} />
+        </RevealItem>
+      );
+  }
+}
+
+function Section({ section }: { section: FeatureSection }) {
+  const still = useReducedMotion();
 
   return (
     <section id={section.id} className={styles.section}>
       <Reveal disabled={still} className={styles.reveal}>
         <RevealItem disabled={still} className={styles.heading}>
           <GlowHeading as="h2">{section.heading}</GlowHeading>
+          {section.lead && <p className={styles.lead}>{section.lead}</p>}
         </RevealItem>
-        {section.layout === 'split' ? (
-          <div className={styles.split} data-side={section.illustrationSide ?? 'left'}>
-            {illustration}
-            <RevealItem disabled={still} className={styles.body}>
-              <Paragraphs items={section.body} />
-            </RevealItem>
-          </div>
-        ) : (
-          <>
-            {illustration}
-            <div className={styles.columns}>
-              {section.columns.map((column) => (
-                <RevealItem key={column.title} disabled={still} className={styles.column}>
-                  <h3>{column.title}</h3>
-                  <Paragraphs items={column.body} />
-                </RevealItem>
-              ))}
-            </div>
-          </>
-        )}
+        <SectionContent section={section} />
         {section.source && (
           <RevealItem disabled={still} className={styles.source}>
             Source: <a href={section.source.href}>{section.source.label}</a>

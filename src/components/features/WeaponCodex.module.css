@@ -1,0 +1,59 @@
+.classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stretch each frame so a row of panels lines up. */
+.classes > li {
+  display: grid;
+}
+
+.title {
+  margin-bottom: 0.5rem;
+}
+
+.weapons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: center;
+  list-style: none;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 0.5rem;
+  padding: 10%;
+  border: 1px solid var(--color-line);
+  color: var(--color-heading);
+  background: var(--color-surface);
+}
+
+.cell svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.unknown .cell {
+  border-style: dashed;
+  color: var(--color-muted);
+  font: 700 2rem/1 var(--font-heading);
+}
+
+@media (max-width: 480px) {
+  .weapons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
