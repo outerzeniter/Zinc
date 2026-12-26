@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { illustrations } from '@/components/features/illustrations';
-import { GlowHeading, Panel } from '@/ui';
+import { CutButton, GlowHeading, Panel } from '@/ui';
 import { gameFeaturesContent } from './content';
 import styles from './GameFeatures.module.css';
 
 /** The planned game features, each linked to the section that explains it. */
 export function GameFeatures() {
-  const { headline, intro, items } = gameFeaturesContent;
+  const { headline, intro, items, roadmap } = gameFeaturesContent;
 
   return (
     <section id="features" className={styles.section}>
@@ -33,6 +33,11 @@ export function GameFeatures() {
           );
         })}
       </ul>
+      <p className={styles.roadmap}>
+        <CutButton variant="secondary" href={roadmap.href}>
+          {roadmap.label}
+        </CutButton>
+      </p>
     </section>
   );
 }

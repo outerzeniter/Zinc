@@ -2,9 +2,8 @@ import type { GetStaticPaths, GetStaticProps } from 'next';
 import Head from 'next/head';
 import { FeaturePage } from '@/components/features/FeaturePage';
 import { features, type Feature } from '@/content/features';
+import { featuresHref, siteLinks } from '@/content/site';
 import { SiteShell } from '@/ui';
-
-const featuresHref = `/features/${features[0].slug}/`;
 
 interface Props {
   feature: Feature;
@@ -30,10 +29,7 @@ export default function FeatureRoute({ feature }: Props) {
       <SiteShell
         header={{
           brand: 'Zincintic',
-          links: [
-            { label: 'Home', href: '/' },
-            { label: 'Features', href: featuresHref },
-          ],
+          links: siteLinks,
           current: featuresHref,
         }}
         footer={{ left: 'Zincintic' }}

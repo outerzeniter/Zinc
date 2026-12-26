@@ -3,18 +3,13 @@ import { Benefits } from '@/components/home/Benefits';
 import { Circuit } from '@/components/home/Circuit';
 import { GameFeatures } from '@/components/home/GameFeatures';
 import { HomeHero } from '@/components/home/HomeHero';
-import { features } from '@/content/features';
+import { siteLinks } from '@/content/site';
 import { SiteShell } from '@/ui';
-
-const LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Features', href: `/features/${features[0].slug}/` },
-];
 
 export default function HomePage() {
   return (
     <SiteShell
-      header={{ brand: 'Zincintic', links: LINKS, current: '/' }}
+      header={{ brand: 'Zincintic', links: siteLinks, current: '/' }}
       footer={{ left: 'Zincintic', right: 'Built with Arwes' }}
     >
       <Head>

@@ -61,11 +61,17 @@ Add an entry to `src/content/features.ts`. It becomes a page at
 `/features/<slug>/` and a tab on every feature page. Sections come in five
 layouts: `split` (illustration beside text), `columns` (illustration above text
 columns), `cards` (framed cards with an illustration each), `sessionClasses` (the
-session length slider) and `weapons` (the weapon codex).
+session length slider) and `codex` (the item codex, from `src/content/codex.ts`).
 
 Illustrations are listed in `src/components/features/illustrations.tsx` and
-weapons in `weapons.tsx` beside it. Shared movement for both is in
+items in `items.tsx` beside it. Shared movement for both is in
 `art.module.css`, which stays still for visitors who prefer reduced motion.
+
+## Roadmap
+
+`src/content/roadmap.ts` lists the planned releases in order, each with its own
+Circuit layout and items. The page is at `/roadmap/`. Leave out dates until they
+are certain.
 
 ## Constraints
 
