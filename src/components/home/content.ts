@@ -1,29 +1,38 @@
 import type { CircuitStep } from '@/components/circuit/CircuitMap';
 import type { IllustrationName } from '@/components/features/illustrations';
+import type { Shot } from '@/components/Shots';
+import { game } from '@/content/game';
+import { downloads, version } from '@/content/site';
+import circuitShot from '@/images/circuit.webp';
+import codexShot from '@/images/codex.webp';
+import fightShot from '@/images/fight-garden.webp';
+import missionsShot from '@/images/missions.webp';
 
-/**
- * All home page copy lives here.
- *
- * The game is not made yet, so nothing here should suggest that it is out.
- */
+/** All home page copy lives here. */
 export const homeContent = {
   gameName: 'Zincintic',
   tagline: 'Turn study time into a dungeon run',
   pitch:
-    'A sci-fi dungeon study game in the making, for high school and college students. The idea: put your phone down, focus on your work, and go deeper with every session. Study opens the next room. Then you get about 10 minutes to fight and upgrade.',
-  download: {
-    label: 'Download coming soon',
-    // PLACEHOLDER: set this to the download link once the game is out, and
-    // change the label. The button stays disabled while it is empty.
-    href: '',
+    'A sci-fi study game for high school and college students. Put your phone down, focus on your work, and go deeper with every session. Study charges the next door. Behind it waits a short fight, and loot to upgrade.',
+  downloads: [
+    { label: 'Get it for Android', href: downloads.android },
+    { label: 'Timer for Windows', href: downloads.windows },
+  ],
+  note: `Version ${version}, free. An iPhone version is planned.`,
+  installing: {
+    label: 'How to install it',
+    steps: [
+      'On Android, open the downloaded file. Your phone asks to allow apps from your browser the first time.',
+      'On Windows, the timer isn’t signed yet, so Windows may warn you. Choose More info, then Run anyway.',
+      'You need the game on your phone first. The timer for your computer is an extra.',
+    ],
   },
-  secondaryAction: { label: 'Walk the Circuit', href: '#circuit' },
 };
 
 type StepContent = {
   /** Short name in the row of steps. */
   label: string;
-  /** How long the step takes in the planned game. */
+  /** How long the step takes. */
   time: string;
   title: string;
   text: string;
@@ -52,27 +61,58 @@ export const circuitContent = {
     },
     fight: {
       label: 'Fight',
-      time: 'About 10 minutes',
+      time: 'A few minutes',
       title: 'Clear the room',
-      text: 'Take on the machine guarding this part of the Circuit. A fight is short enough to finish in one break.',
+      text: 'Step across the grid, play the cards from your gear and beat every machine in the room. A fight is short enough for one break.',
       action: 'Win the fight',
     },
     upgrade: {
       label: 'Upgrade',
       time: 'Same break',
       title: 'Spend your loot',
-      text: 'Improve your weapon, armor or tools with what you found. Then the next door is waiting, and it needs power.',
+      text: 'Improve your weapon, armor or tools with the cogs and parts you found. Then the next door is waiting, and it needs power.',
       action: 'Study for the next room',
     },
   } satisfies Record<CircuitStep, StepContent>,
   /** Replaces the last step once the boss room is cleared. */
   finish: {
     title: 'Circuit complete',
-    text: 'The boss is down and every room has power. Spend your loot, then take your stronger explorer into a new Circuit.',
+    text: 'The boss is down and every room has power. Spend your loot, then take your stronger explorer into the next Circuit.',
     action: 'Start a new Circuit',
   },
-  note: 'This is a preview of the plan, not the game itself.',
+  note: 'This is a short preview. In the game, you do the studying yourself.',
   more: { label: 'More about the Circuit', href: '/features/the-circuit/' },
+};
+
+export const shotsContent = {
+  headline: 'What it looks like',
+  intro: 'Everything in the game is drawn with text characters: your explorer, the enemies and every item.',
+  shots: [
+    {
+      image: circuitShot,
+      alt: 'The map of the Garden Circuit with a locked room, and the study time below it',
+      title: 'Pick a room',
+      text: 'Choose your Circuit, your room and your time.',
+    },
+    {
+      image: fightShot,
+      alt: 'A fight on a grid of tiles against a Rust Mite and a Seed Launcher, with your cards below',
+      title: 'Fight',
+      text: 'Tap a tile to step, and a card to play it.',
+    },
+    {
+      image: codexShot,
+      alt: 'The codex, open at its nine swords',
+      title: 'Collect',
+      text: 'Every item, enemy and creature gets a page.',
+    },
+    {
+      image: missionsShot,
+      alt: 'The navigator, with a cell quiz at the top and an essay draft below it',
+      title: 'Plan',
+      text: 'Your homework, in the order that makes sense.',
+    },
+  ] satisfies Shot[],
 };
 
 type GameFeature = {
@@ -83,42 +123,42 @@ type GameFeature = {
 };
 
 export const gameFeaturesContent = {
-  headline: 'Planned for your explorer',
+  headline: 'Made for your explorer',
   intro: 'Study tools you may know from other apps, rebuilt as parts of a role-playing game.',
   items: [
     {
       title: 'Run modes',
-      text: 'Study for any length of time. Longer sessions move up a class and open tougher rooms.',
+      text: 'Study for 5 minutes or 5 hours. Longer sessions move up a class and open tougher rooms.',
       illustration: 'modes',
       more: { label: 'Compare run modes', href: '/features/run-modes/' },
     },
     {
-      title: 'Party Circuit',
-      text: 'Team up on a separate Party Circuit. It never touches your solo one, so you can skip it and miss nothing.',
-      illustration: 'party',
-      more: { label: 'See how it works', href: '/features/run-modes/#party' },
+      title: 'Card fights on a grid',
+      text: `Move, block and strike against ${game.counts.enemies} enemies and ${game.counts.bosses} bosses across four Circuits.`,
+      illustration: 'duel',
+      more: { label: 'See how fights work', href: '/features/fights/' },
     },
     {
-      title: 'AI navigator',
-      text: 'Tell it what is due. It suggests what to study first and plots your route through the rooms.',
+      title: 'Navigator',
+      text: 'Tell it what is due, or link your school calendar. It suggests what to study first.',
       illustration: 'route',
       more: { label: 'Meet the navigator', href: '/features/mission-board/#navigator' },
     },
     {
+      title: 'Fewer distractions',
+      text: 'Block other apps on Android while you study, and see the timer in the corner of your Windows screen.',
+      illustration: 'focusTimer',
+      more: { label: 'More about focus', href: '/features/focus-sessions/#blocking' },
+    },
+    {
       title: 'Bounties',
-      text: 'Daily and weekly study goals that pay out in loot.',
+      text: 'Daily and weekly study goals that pay out in cogs, and a log of every run.',
       illustration: 'bounties',
       more: { label: 'Read the bounties', href: '/features/mission-board/#bounties' },
     },
     {
-      title: 'Run log',
-      text: 'See when you studied, for how long and on which subject.',
-      illustration: 'log',
-      more: { label: 'Open the run log', href: '/features/mission-board/#run-log' },
-    },
-    {
       title: 'Loot and creatures',
-      text: 'Collect weapons, armor and tools, and fill a codex with everything you find.',
+      text: `Collect ${game.counts.items} weapons, pieces of armor and tools, and scan the ${game.counts.creatures} creatures that live there.`,
       illustration: 'creatures',
       more: { label: 'Browse the loot', href: '/features/loot/' },
     },

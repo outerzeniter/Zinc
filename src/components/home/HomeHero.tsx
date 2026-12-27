@@ -5,7 +5,7 @@ import styles from './HomeHero.module.css';
 
 /** The opening section of the home page. Its text comes from content.ts. */
 export function HomeHero() {
-  const { gameName, tagline, pitch, download, secondaryAction } = homeContent;
+  const { gameName, tagline, pitch, downloads, note, installing } = homeContent;
 
   return (
     <section className={styles.hero}>
@@ -14,15 +14,21 @@ export function HomeHero() {
         <p className={styles.tagline}>{tagline}</p>
         <p className={styles.pitch}>{pitch}</p>
         <div className={styles.actions}>
-          {download.href ? (
-            <CutButton href={download.href}>{download.label}</CutButton>
-          ) : (
-            <CutButton disabled>{download.label}</CutButton>
-          )}
-          <CutButton variant="secondary" href={secondaryAction.href}>
-            {secondaryAction.label}
-          </CutButton>
+          {downloads.map(({ label, href }, index) => (
+            <CutButton key={href} href={href} variant={index === 0 ? 'primary' : 'secondary'}>
+              {label}
+            </CutButton>
+          ))}
         </div>
+        <p className={styles.note}>{note}</p>
+        <details className={styles.installing}>
+          <summary>{installing.label}</summary>
+          <ul>
+            {installing.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ul>
+        </details>
       </div>
       <div className={styles.art}>
         <Emblem />

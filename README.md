@@ -33,13 +33,23 @@ Use `next/link` for links between pages. It adds the folder; a plain
 
 - `src/pages/`: one file per route (Next.js Pages Router).
 - `src/components/home/`: the home page. Its text and button links are in
-  `content.ts`, including the clickable Circuit and the planned game features.
+  `content.ts`, including the clickable Circuit, the pictures of the game and its features.
+- `src/content/game.json`: every item, boss, creature and map, copied from the game.
+- `src/images/`: pictures of the game.
 - `src/components/circuit/`: the Circuit map, shared by the home page and the
   feature pages.
 - `src/ui/`: visual components. This is the only place that imports Arwes.
 - `src/styles/globals.css`: colours, fonts and base styles. Values marked "guess"
   were picked by eye.
 - `/style-guide/`: a sample page that shows every shared piece.
+
+## After the game changes
+
+1. `node scripts/import-game.mjs <folder of the Zincintic repository>` copies the
+   items, bosses, creatures, maps and numbers into `src/content/game.json`.
+2. Set `version` in `src/content/site.ts` once that version is published under
+   Releases in the Zincintic repository. The download buttons point to its files.
+3. Replace the pictures in `src/images/` if the game looks different now.
 
 ## Building a page
 
@@ -58,19 +68,20 @@ visitors who prefer reduced motion see the finished state right away.
 ## Adding a feature page
 
 Add an entry to `src/content/features.ts`. It becomes a page at
-`/features/<slug>/` and a tab on every feature page. Sections come in six
+`/features/<slug>/` and a tab on every feature page. Sections come in eight
 layouts: `split` (illustration beside text), `columns` (illustration above text
 columns), `cards` (framed cards with an illustration each), `sessionClasses` (the
-session length slider), `gear` (sample items that link to the codex) and `codex` (the item codex, from `src/content/codex.ts`).
+session length slider), `gear` (items or creatures from the game), `shots` (pictures of the game), `picture` (one wide picture) and `codex` (every item, from `src/content/codex.ts`).
 
 Illustrations are listed in `src/components/features/illustrations.tsx` and
-items in `items.tsx` beside it. Shared movement for both is in
+the line art of the roadmap in `items.tsx` beside it. `GameArt` draws the text art
+of the game itself. Shared movement for both is in
 `art.module.css`, which stays still for visitors who prefer reduced motion.
 
 ## Roadmap
 
-`src/content/roadmap.ts` lists the planned releases in order, each with its own
-Circuit layout and items. The page is at `/roadmap/`. Leave out dates until they
+`src/content/roadmap.ts` lists what is out and then what is planned, each with its
+Circuit and items. The page is at `/roadmap/`. Leave out dates until they
 are certain.
 
 ## Constraints

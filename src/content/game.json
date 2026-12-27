@@ -1,0 +1,2211 @@
+{
+ "counts": {
+  "items": 131,
+  "weapons": 78,
+  "evolved": 13,
+  "enemies": 96,
+  "bosses": 24,
+  "creatures": 13,
+  "dailyBounties": 26,
+  "weeklyBounties": 26,
+  "synthesis": 11
+ },
+ "circuits": [
+  {
+   "id": "starter",
+   "name": "Starter Circuit",
+   "rooms": [
+    [
+     48,
+     30
+    ],
+    [
+     120,
+     30
+    ],
+    [
+     192,
+     30
+    ],
+    [
+     192,
+     130
+    ],
+    [
+     120,
+     130
+    ],
+    [
+     48,
+     130
+    ]
+   ],
+   "wires": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "bosses": [
+    {
+     "name": "The Firewall",
+     "art": {
+      "picture": "    |\\  _/|\\_  /|\n    | \\/  |  \\/ |\n    |___________|\n    | <O>   <O> |\n    |     ^     |\n    |  |VVVVV|  |\n  __|__|_____|__|__\n /  |  .-----.  |  \\\n| # |  | (_) |  | # |\n| # |  |  |  |  | # |\n|___|  |__|__|  |___|\n(___)  /     \\  (___)\n    |_|       |_|",
+      "colors": {
+       "#ff5548": "<>OV",
+       "#ffe34d": "#"
+      }
+     }
+    },
+    {
+     "name": "The Mainboard",
+     "art": {
+      "picture": "  _|_|_|_|_|_|_|_|_\n |  o--o   .---.   |\n=|  |  |   |[=]|   |=\n=|  o--o-- |[=]|   |=\n=|   ____  '---'   |=\n=|  |O  O|----o--o |=\n=|  |_/\\_|  ::::   |=\n |__________________|\n   |##|      |##|\n  /____\\    /____\\",
+      "colors": {
+       "#ffe34d": "o=",
+       "#8fdcff": ":"
+      }
+     }
+    },
+    {
+     "name": "Surge Titan",
+     "art": {
+      "picture": "    z  \\  |  /  z\n  z  .--'\"\"\"'--.  z\n    /  (*) (*)  \\\nz  |     vv      |  z\n \\ |  =========  | /\n  \\|  =========  |/\n __|  =========  |__\n[__|_____________|__]\n   /_z_/     \\_z_\\",
+      "colors": {
+       "#ffe34d": "z*="
+      }
+     }
+    },
+    {
+     "name": "The Compiler",
+     "art": {
+      "picture": "  .---------------.\n  | > make all    |\n  |  (o)     (o)  |\n  |    #######    |\n  |  ERR 0x3F  _  |\n  '-------.-------'\n<>=====[  :  ]=====<>\n       [  :  ]\n   .---'  :  '---.\n  (_o_)  (_)  (_o_)",
+      "colors": {
+       "#5dffc0": ">:",
+       "#ff5548": "#",
+       "#8fdcff": "o"
+      }
+     }
+    },
+    {
+     "name": "Furnace Core",
+     "art": {
+      "picture": "     ( )   ( )   ( )\n   .-' '---' '---' '-.\n  /   ___________     \\\n |   / *  *  *  *\\     |\n |  | * (O) (O) * |    |\n |  |  *  *  *  * |    |\n  \\  \\___________/    /\n __|=================|__\n|##|   |##|   |##|   |##|\n'--'   '--'   '--'   '--'",
+      "colors": {
+       "#ff5548": "*O",
+       "#ffa343": "#"
+      }
+     }
+    },
+    {
+     "name": "Grid Tyrant",
+     "art": {
+      "picture": "  z                 z\n _|_      /^\\      _|_\n--+------/   \\------+--\n  |     / o o \\     |\n--+----|   ^   |----+--\n  |     \\ === /     |\n  |     /|\\_/|\\     |\n  z    / |   | \\    z\n      /__|   |__\\",
+      "colors": {
+       "#ffe34d": "z+",
+       "#ff5548": "o"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant Circuit",
+   "rooms": [
+    [
+     30,
+     25
+    ],
+    [
+     120,
+     25
+    ],
+    [
+     210,
+     25
+    ],
+    [
+     210,
+     135
+    ],
+    [
+     120,
+     135
+    ],
+    [
+     30,
+     135
+    ],
+    [
+     30,
+     80
+    ],
+    [
+     120,
+     80
+    ]
+   ],
+   "wires": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "bosses": [
+    {
+     "name": "Absolute Zero",
+     "art": {
+      "picture": "       . * | * .\n    *   \\  |  /   *\n  .  .---------.  .\n   /   \\\\   //   \\\n--|   (O)   (O)   |--\n  |       0       |\n--|    _______    |--\n   \\  /_-_-_-_\\  /\n  .  '---------'  .\n    *   /  |  \\   *\n       ' * | * '\n        -273.15",
+      "colors": {
+       "#8fdcff": "*.'O0_-"
+      }
+     }
+    },
+    {
+     "name": "Glacier Engine",
+     "art": {
+      "picture": "      *  /\\   *   /\\  *\n    /\\  /  \\  /\\ /  \\\n   /  \\/ *  \\/  \\  * \\\n  |   (O)      (O)    |\n  |  *    ____    *   |\n _|______/VVVV\\_______|_\n/(o)(o)(o)(o)(o)(o)(o)(o)\\\n\\_________________________/",
+      "colors": {
+       "#8fdcff": "*OV",
+       "#6aa9ff": "o"
+      }
+     }
+    },
+    {
+     "name": "Chiller Prime",
+     "art": {
+      "picture": "   .=================.\n  /|  .---.   .---.  |\\\n / | ( -+- ) ( -+- ) | \\\n|  |  '---'   '---'  |  |\n|  |    \\_______/    |  |\n|  |  ~ ~ ~ ~ ~ ~ ~  |  |\n \\ | ~ ~ ~ ~ ~ ~ ~ ~ | /\n  \\|_________________|/\n    ||  *   *   *  ||",
+      "colors": {
+       "#8fdcff": "~*+"
+      }
+     }
+    },
+    {
+     "name": "Pipe Hydra",
+     "art": {
+      "picture": "<oo\\      /oo\\     /oo>\n \\_ \\     \\__/    / _/\n   \\ \\     ||    / /\n    \\ \\  __||__ / /\n~    \\ \\/  ||  / /   ~\n  ~   [====[]=====]  ~\n~    /  ~  ||  ~  \\\n    |  ~   ||   ~  |\n     \\_____[]_____/",
+      "colors": {
+       "#ffe34d": "o",
+       "#8fdcff": "~"
+      }
+     }
+    },
+    {
+     "name": "Pump Leviathan",
+     "art": {
+      "picture": "        ___________\n    _.-'  o     o  '-._\n  .'  .-------------.  '.\n /   / v v v v v v v \\   \\\n|   |  >>>  (  )  >>> |   |\n \\   \\ ^ ^ ^ ^ ^ ^ ^ /   /\n  '._ '-------------' _.'\n  /\\ '-.___________.-' /\\\n /__\\   ||       ||   /__\\",
+      "colors": {
+       "#ff5548": "o",
+       "#8fdcff": ">"
+      }
+     }
+    },
+    {
+     "name": "Permafrost",
+     "art": {
+      "picture": "      .  *  _____  *  .\n    *   .-'/\\  /\\'-.   *\n  .   /  \\/  \\/  \\/ \\   .\n  __ |   <O>   <O>   | __\n /  \\|  /\\  ___  /\\  |/  \\\n|_**_|  \\/ /***\\ \\/  |_**_|\n      \\    '---'    /\n       |  *  |  *  |\n      /____|   |____\\",
+      "colors": {
+       "#8fdcff": "*O."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "garden",
+   "name": "Garden Circuit",
+   "rooms": [
+    [
+     30,
+     80
+    ],
+    [
+     90,
+     25
+    ],
+    [
+     90,
+     80
+    ],
+    [
+     90,
+     135
+    ],
+    [
+     150,
+     25
+    ],
+    [
+     150,
+     80
+    ],
+    [
+     150,
+     135
+    ],
+    [
+     210,
+     80
+    ]
+   ],
+   "wires": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "bosses": [
+    {
+     "name": "The Root Process",
+     "art": {
+      "picture": "    \\|/  _\\|/_  \\|/\n     \\\\_/     \\_//\n      /  _   _  \\\n     |  (0) (0)  |\n     |     |     |\n      \\  \\===/  /\n   ____\\_______/____\n  / /  / | | | \\  \\ \\\n / /  /  | | |  \\  \\ \\\n/_/ _/  / /|\\ \\  \\_ \\_\\\n   /   / / | \\ \\   \\\n      ~ ~  ~  ~ ~\n     $ kill -9 you",
+      "colors": {
+       "#d484ff": "0$",
+       "#ff5548": "~"
+      }
+     }
+    },
+    {
+     "name": "Worm Queen",
+     "art": {
+      "picture": "      \\^/\\^/\\^/\n    .-'''''''''-.\n   /  @     @    \\\n  |      vv       )__\n   \\  VVVVVVVV   /   '-.\n .-'(_)(_)(_)(_)'  o  o )\n(  o   o   o   o  __.--'\n '--(_)(_)(_)(_)-'   ~~<",
+      "colors": {
+       "#d484ff": "@o",
+       "#ffe34d": "^"
+      }
+     }
+    },
+    {
+     "name": "Botnet Mind",
+     "art": {
+      "picture": " [o]----.       .----[o]\n    \\   .-------.   /\n[o]--\\./  .---.  \\./--[o]\n     |  ( @ @ )  |\n     |  (  ~  )  |\n[o]--/'\\  '---'  /'\\--[o]\n    /   '-------'   \\\n [o]----'  |||  '----[o]\n         __|||__",
+      "colors": {
+       "#ff5548": "o",
+       "#d484ff": "@~"
+      }
+     }
+    },
+    {
+     "name": "Thorn Kernel",
+     "art": {
+      "picture": "   \\   |   |   |   /\n --.\\__V___V___V__/.--\n>--|  #############  |--<\n   |  ##(o)###(o)##  |\n>--|  ######^######  |--<\n   |  ###vvvvvvv###  |\n>--|  #############  |--<\n --'/^^^^^^^^^^^^^\\'--\n   /   |   |   |   \\",
+      "colors": {
+       "#5dffc0": "#",
+       "#ff5548": "o"
+      }
+     }
+    },
+    {
+     "name": "Mold Server",
+     "art": {
+      "picture": "  o  .-----------.  o\n.   @|[=====] o @|@  .\n   @@|  @@       |@@\no   @|[=====] o  |@\n  .  |  (O) (O)  |   o\n   @@|[=====] o @|@\n .  @|  @@@@@@   |@@ .\n    @|__________@|\n   (@@@@)    (@@@@@)",
+      "colors": {
+       "#d484ff": "@o.",
+       "#ff5548": "O"
+      }
+     }
+    },
+    {
+     "name": "Ransom Bloom",
+     "art": {
+      "picture": "    .-.  .-.  .-.\n   (   \\(   )/   )\n .-.\\ .-------. /.-.\n(    | $ 0:59 $|    )\n '-'/|  X   X  |\\'-'\n   ( |  =====  | )\n    '-'---.---'-'\n      \\   |   /\n   .---\\  |  /---.\n        '.|.'",
+      "colors": {
+       "#ff5548": "$X=",
+       "#ffa343": "0:59"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dark",
+   "name": "Dark Circuit",
+   "rooms": [
+    [
+     30,
+     135
+    ],
+    [
+     30,
+     80
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     90,
+     80
+    ],
+    [
+     90,
+     135
+    ],
+    [
+     150,
+     80
+    ],
+    [
+     150,
+     25
+    ],
+    [
+     150,
+     135
+    ],
+    [
+     210,
+     25
+    ]
+   ],
+   "wires": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "bosses": [
+    {
+     "name": "Null Pointer",
+     "art": {
+      "picture": "0 0 0 0 0 0 0 0 0\n0               0\n0   __     __   0\n0  |  |   |  |  0\n0  |__|   |__|  0\n0               0\n0   _________   0\n0  |_|_|_|_|_|  0\n0               0\n0 0 0 0   0 0 0 0\n    0 0     0\n      0   0",
+      "colors": {
+       "#a3a0ff": "0"
+      }
+     }
+    },
+    {
+     "name": "Event Horizon",
+     "art": {
+      "picture": "    .  ' . ---- . '  .\n  '  . -  ______  - .  '\n .  /  .-'      '-.  \\  .\n   |  /   o    o   \\  |\n-=====|            |=====-\n   |  \\    ----    /  |\n '  \\  '-.______.-'  /  '\n  .  ' -  . . .  - '  .\n    '  . ' ---- ' .  '",
+      "colors": {
+       "#a3a0ff": ".'=-",
+       "#ff5548": "o"
+      }
+     }
+    },
+    {
+     "name": "Kernel Wraith",
+     "art": {
+      "picture": "        .-\"\"\"\"\"-.\n       /  _   _  \\\n      |  (*) (*)  |\n   /\\ |     ^     | /\\\n  /  \\ \\  VVVVV  / /  \\\n / /\\ \\ '.....' / /\\ \\\n/_/  \\_|:::::::|_/  \\_\\\n       |:::::::|\n       /::/ \\::\\\n      '.'     '.'",
+      "colors": {
+       "#a3a0ff": ":.",
+       "#ff5548": "*"
+      }
+     }
+    },
+    {
+     "name": "Infinite Loop",
+     "art": {
+      "picture": "    .-====-.     .-====-.\n  .' .----. '. .' .----. '.\n /  /      \\  X  /      \\  \\\n|  |   O    |/ \\|    O   |  |\n|  |        |\\ /|        |  |\n \\  \\      /  X  \\      /  /\n  '. '----' .' '. '----' .'\n    '-====-'     '-====-'\n      while ( true ) { }",
+      "colors": {
+       "#ffe34d": "=O",
+       "#a3a0ff": "X"
+      }
+     }
+    },
+    {
+     "name": "Dark Fiber",
+     "art": {
+      "picture": "  *   *   *   *   *\n   \\  |  / \\  |  /\n*   \\ | /   \\ | /   *\n \\___\\|/_____\\|/___/\n |  .---.   .---.  |\n |  |:O:|   |:O:|  |\n |  '---'   '---'  |\n  \\    ~~~~~~~    /\n   '-._________.-'\n      |||||||||",
+      "colors": {
+       "#ff5548": "*~",
+       "#a3a0ff": ":"
+      }
+     }
+    },
+    {
+     "name": "Garbage Collector",
+     "art": {
+      "picture": "         ___________\n   _____|___________|_____\n  |  _   ___________   _  |\n  | |o| |///////////| |o| |\n  | '-' |  ><   ><  | '-' |\n  |     |_VVVVVVVVV_|     |\n _|_______________________|_\n|##|  (@)  (@)  (@)  (@) |##|\n \"\"    \"    \"    \"    \"   \"\"",
+      "colors": {
+       "#ffa343": "o#",
+       "#a3a0ff": "@",
+       "#ff5548": "><"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "creatures": [
+  {
+   "name": "Copper Moth",
+   "note": "Drawn to anything that hums.",
+   "circuit": "starter",
+   "art": {
+    "picture": " __  \\ /  __\n/  \\__V__/  \\\n\\ o ||=|| o /\n \\__||=||__/\n /_/ |=| \\_\\\n      V"
+   }
+  },
+  {
+   "name": "Fuse Mouse",
+   "note": "Sleeps in blown fuses because they are still warm.",
+   "circuit": "starter",
+   "art": {
+    "picture": "  (\\_/)\n  (o.o)\n.=(\")(\")=.\n|~~~~~~~~|~~~\n'========'"
+   }
+  },
+  {
+   "name": "Solder Snail",
+   "note": "Its silver trail mends broken wires.",
+   "circuit": "starter",
+   "art": {
+    "picture": "     .---.   o o\n    / .-. \\  |_|\n   | ( @ ) |/ ' |\n    \\ '-' /    /\n~~~~~~~~~~~~~~~"
+   }
+  },
+  {
+   "name": "Chip Crab",
+   "note": "Wears an old processor as a shell.",
+   "circuit": "starter",
+   "art": {
+    "picture": "(\\/)       (\\/)\n  \\ _|_|_|_ /\n   =| o o |=\n   =|  _  |=\n   =|_____|=\n    / / \\ \\"
+   }
+  },
+  {
+   "name": "Vent Penguin",
+   "note": "Slides everywhere and is never late.",
+   "circuit": "coolant",
+   "art": {
+    "picture": "    .--.\n   |o_o |\n   |<_> |\n  //   \\ \\\n (|     | )\n/'\\_   _/'\\\n\\___)=(___/"
+   }
+  },
+  {
+   "name": "Pipe Eel",
+   "note": "Longer than the pipe it lives in.",
+   "circuit": "coolant",
+   "art": {
+    "picture": "____        ____\n____)~~~~~~(____\n    ___\n .-' o '~~~~~~~.\n '-.__<  .~~~.  )\n        (  ~~~'"
+   }
+  },
+  {
+   "name": "Ice Jelly",
+   "note": "Clear enough to read through.",
+   "circuit": "coolant",
+   "art": {
+    "picture": "  .-\"\"-.\n /  ..  \\\n|  o  o  |\n \\__uu__/\n / | | \\\n \\ | | /\n / | | \\"
+   }
+  },
+  {
+   "name": "Leaf Gecko",
+   "note": "Hides on circuit boards, since they are green too.",
+   "circuit": "garden",
+   "art": {
+    "picture": "  _   __\n ( \\_/o \\__\n  \\_    __ <\n~~~/ \\_/ \\\n  ^^    ^^"
+   }
+  },
+  {
+   "name": "Root Owl",
+   "note": "Has permission to go anywhere.",
+   "circuit": "garden",
+   "art": {
+    "picture": " ,___,\n (O,O)\n /)_)#\n--\"-\"--\n  |||"
+   }
+  },
+  {
+   "name": "Moss Cat",
+   "note": "Grew here. Naps here.",
+   "circuit": "garden",
+   "art": {
+    "picture": " |\\__/,|   ('\\\n |_ _  |.--.) )\n ( T   )     /\n(((^_(((/(((_/\n;;;;;;;;;;;;;"
+   }
+  },
+  {
+   "name": "Glow Fish",
+   "note": "The only light in some rooms.",
+   "circuit": "dark",
+   "art": {
+    "picture": "   .  *  .\n *  ___  *\n.  /o  \\_/| .\n*  \\___/ \\| *\n .   *   ."
+   }
+  },
+  {
+   "name": "Echo Bat",
+   "note": "Repeats the last thing you studied.",
+   "circuit": "dark",
+   "art": {
+    "picture": " /\\   /\\_/\\   /\\\n/  \\_( o.o )_/  \\\n\\/\\/\\_\\ ^ /_/\\/\\/\n       V V\n  ) )       ( ("
+   }
+  },
+  {
+   "name": "Lamp Toad",
+   "note": "Blinks once for yes.",
+   "circuit": "dark",
+   "art": {
+    "picture": "   .(@).\n    \\|/\n  @..|..@\n ( \\---/ )\n( >     < )\n ^^ ~~~ ^^"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "Arc Blade",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "A bare conductor with a grip. The spark goes wherever it likes.",
+   "evolved": false,
+   "art": {
+    "picture": "       /|\n z    / |\n     / /  z\n z  / /\n\\  / /  z\n \\/_/\n /\\\\\n(_)",
+    "colors": {
+     "#ffe34d": "z"
+    }
+   }
+  },
+  {
+   "name": "Fuse Saber",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "It burns down a little with every swing.",
+   "evolved": false,
+   "art": {
+    "picture": "     . *\n    *.*\n    /~/\n   /~/\n  /~/\n_/~/_\n'/ /'\n/_/",
+    "colors": {
+     "#ff5548": "*.",
+     "#ffa343": "~"
+    }
+   }
+  },
+  {
+   "name": "Splitwire",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "One blade that frays into two halfway through a cut.",
+   "evolved": false,
+   "art": {
+    "picture": "|\\   /|\n| \\ / |\n|~| |~|\n|~| |~|\n \\~v~/\n__|~|__\n'-| |-'\n  |_|"
+   }
+  },
+  {
+   "name": "Rust Cutter",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "It has already lost this fight once.",
+   "evolved": false,
+   "art": {
+    "picture": "       _\n      /:|\n     /.:|\n    /:./\n   /.:/\n\\_/:./\n \\\\_/\n /\\\\\n(_)",
+    "colors": {
+     "#d98a4e": ":."
+    }
+   }
+  },
+  {
+   "name": "Cold Edge",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "Leave it in the drink. It improves both.",
+   "evolved": false,
+   "art": {
+    "picture": "  *    /|\n      /*|  *\n *   / /\n    /*/\n __/ /  *\n*\\_\\/\n / \\\\\n/_/  *",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Toggle Blade",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "On. Off. On again.",
+   "evolved": false,
+   "art": {
+    "picture": "   .-.\n   |=|\n   |=|\n   |=|\n   |=|\n __|=|__\n|ON |OFF|\n '--+--'\n    |",
+    "colors": {
+     "#ffe34d": "=|"
+    }
+   }
+  },
+  {
+   "name": "Turbo Katana",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "The warranty ended when you picked it up.",
+   "evolved": false,
+   "art": {
+    "picture": "            _\n>>>       .'/\n  >>>   .' /\n>>>   .' .'\n   _.' .'\n  /\\ .'\n / //\n/_/",
+    "colors": {
+     "#ffa343": ">"
+    }
+   }
+  },
+  {
+   "name": "Null Edge",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "There is no blade. It cuts anyway.",
+   "evolved": false,
+   "art": {
+    "picture": "       . .\n      .  .\n     .  .\n    .  .\n   .  .\n\\_/_./\n \\_/\n /\\\\\n(0)",
+    "colors": {
+     "#a3a0ff": "."
+    }
+   }
+  },
+  {
+   "name": "Live Wire",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Somebody forgot to turn it off. Hold the rubber end.",
+   "evolved": false,
+   "art": {
+    "picture": "     z * z\n      \\|/\n    z /~  *\n     /\n  __/\n /##/\n/##/",
+    "colors": {
+     "#ffe34d": "z*"
+    }
+   }
+  },
+  {
+   "name": "Long Probe",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Made to test circuits from a safe distance.",
+   "evolved": false,
+   "art": {
+    "picture": "        .\n       /\n      /\n     /\n   _/_\n  /  /\n /::/\n/__/~~~o"
+   }
+  },
+  {
+   "name": "Trident Node",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Three points, all of them connected.",
+   "evolved": false,
+   "art": {
+    "picture": "o   o   o\n|   |   |\n|   |   |\n'---o---'\n    |\n    |\n    |\n    |"
+   }
+  },
+  {
+   "name": "Acid Lance",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Keep the tip away from the handle. And from you.",
+   "evolved": false,
+   "art": {
+    "picture": "  /\\\n /oo\\\n \\oo/\n  ||  o\n _||_\n|o  o|  .\n|____|\n  ||\n  ||",
+    "colors": {
+     "#d484ff": "o."
+    }
+   }
+  },
+  {
+   "name": "Icicle Pike",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Grows back overnight.",
+   "evolved": false,
+   "art": {
+    "picture": "        .\n       /|\n      /*|\n     /*/\n    /*/\n   /_/\n  //   *\n //  *\n//",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Lightning Rod",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "You hold it up. Someone else pays for it.",
+   "evolved": false,
+   "art": {
+    "picture": " z     z\n  \\ o /\nz  \\|/  z\n    |\n  --+--\n    |\n  --+--\n    |\n  __|__",
+    "colors": {
+     "#ffe34d": "zZ/"
+    }
+   }
+  },
+  {
+   "name": "Bus Lance",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Everything on the line gets the message.",
+   "evolved": false,
+   "art": {
+    "picture": "            __\n _______.--'  \\\n|=|=|=|=|   >  >\n|=|=|=|=|___.-'\n |||||||\n |||||||",
+    "colors": {
+     "#5dffc0": "="
+    }
+   }
+  },
+  {
+   "name": "Core Sampler",
+   "slot": "weapon",
+   "itemClass": "Spears",
+   "text": "Takes a little bit of everything it meets.",
+   "evolved": false,
+   "art": {
+    "picture": "  ____\n /\\/\\/\\\n \\/\\/\\/\n  |##|\n  |##|\n  |  |\n _|__|_\n|______|\n   ||",
+    "colors": {
+     "#a3a0ff": "#"
+    }
+   }
+  },
+  {
+   "name": "Ground Hammer",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "Every hit finds the shortest way to earth.",
+   "evolved": false,
+   "art": {
+    "picture": ".---------.\n|  GROUND |]\n'---. .---'\n    | |\n    | |\n ===| |===\n   --|--\n     -"
+   }
+  },
+  {
+   "name": "Piston Maul",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "Salvaged from an engine that no longer needs it.",
+   "evolved": false,
+   "art": {
+    "picture": ".--.    .--.\n|  |####|  |\n|  |####|  |\n'--'-||-'--'\n     ||\n    _||_\n    |  |\n    |__|"
+   }
+  },
+  {
+   "name": "Breaker",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "Trips every fuse in the room, including yours.",
+   "evolved": false,
+   "art": {
+    "picture": ".----.----.\n| ON |OFF |\n|____|_!!_|\n'---.||.--'\n    ||\n    ||\n   (||)"
+   }
+  },
+  {
+   "name": "Cryo Sledge",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "Swing it once and the room goes quiet.",
+   "evolved": false,
+   "art": {
+    "picture": "*.-------.*\n |* * * *|\n | * * * |\n |*_*_*_*|\n*'--| |--'*\n    | |\n    | |\n    |_|",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Thermite Mallet",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "Half fuel, half handle.",
+   "evolved": false,
+   "art": {
+    "picture": "   *  * *\n .-------.\n/#########\\\n|#########|\n '--| |--'\n  * | | *\n    | |\n    |_|",
+    "colors": {
+     "#ff5548": "#*"
+    }
+   }
+  },
+  {
+   "name": "Gavel",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "Order. Order in the server room.",
+   "evolved": false,
+   "art": {
+    "picture": "   ____\n  /=/ /\\\n /=/ /  \\\n \\ \\/   /\n  \\/\\  /\\\n     \\/  \\\n _____ \\  \\\n|_____| \\_/",
+    "colors": {
+     "#a3a0ff": "="
+    }
+   }
+  },
+  {
+   "name": "Rivet Hammer",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "What it joins stays joined.",
+   "evolved": false,
+   "art": {
+    "picture": ".---------.\n| o  o  o |\n|_________|\n| o  o  o |\n'---| |---'\n    |o|\n    |o|\n    |_|",
+    "colors": {
+     "#6aa9ff": "o"
+    }
+   }
+  },
+  {
+   "name": "Rust Anchor",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "It was meant to hold a satellite.",
+   "evolved": false,
+   "art": {
+    "picture": "     _\n    (_)\n  ---|---\n     #\n     #\n/\\   #   /\\\n\\ \\__#__/ /\n '--###--'",
+    "colors": {
+     "#d98a4e": "#"
+    }
+   }
+  },
+  {
+   "name": "Short Pin",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "Pulled from a chip. Nobody has noticed yet.",
+   "evolved": false,
+   "art": {
+    "picture": "   .\n  /:\\\n  |:|\n  |:|\n.-'-'-.\n|=====|\n'-----'"
+   }
+  },
+  {
+   "name": "Twin Shards",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "Two halves of one broken screen.",
+   "evolved": false,
+   "art": {
+    "picture": "  /|    |\\\n / |    | \\\n/ /|    |/ \\\n|/ |    | /|\n \\_|    |_/\n [ ]    [ ]\n [_]    [_]"
+   }
+  },
+  {
+   "name": "Solder Knife",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "Still hot. It is always still hot.",
+   "evolved": false,
+   "art": {
+    "picture": "  *  .\n /:| *\n |:|\n |:|  *\n[===]\n | |\n | |~~~\n '-'",
+    "colors": {
+     "#ff5548": "*:"
+    }
+   }
+  },
+  {
+   "name": "Cache Knife",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "Always within reach. Nothing is faster.",
+   "evolved": false,
+   "art": {
+    "picture": "   /|\n  /0|\n /1 |\n |0 |\n |1 |\n=====\n |L1|\n '--'",
+    "colors": {
+     "#5dffc0": "01"
+    }
+   }
+  },
+  {
+   "name": "Frost Pick",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "Small holes, everywhere, all at once.",
+   "evolved": false,
+   "art": {
+    "picture": " *\n\\  *\n \\\\\n* \\\\   *\n   \\\\_\n   /  \\\n   \\   \\\n    \\__/",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Venom Pin",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "One scratch. Then you wait.",
+   "evolved": false,
+   "art": {
+    "picture": "   |\n   |\n  .|.\n  |~|\n  |~|\n  |~|\n__|_|__\n (_o_)",
+    "colors": {
+     "#d484ff": "~o"
+    }
+   }
+  },
+  {
+   "name": "Rust Nail",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "Get a tetanus shot. Get two.",
+   "evolved": false,
+   "art": {
+    "picture": " _______\n|___:___|\n   |#|\n   |:|\n   |#|\n   |:|\n   \\#/\n    V",
+    "colors": {
+     "#d98a4e": "#:"
+    }
+   }
+  },
+  {
+   "name": "Phantom Edge",
+   "slot": "weapon",
+   "itemClass": "Daggers",
+   "text": "You feel it a turn later.",
+   "evolved": false,
+   "art": {
+    "picture": "  .    /\\\n . .  |  |\n : :  |  |\n : :  |  |\n.:.:.-+--+-\n ' '   []\n  '    ''",
+    "colors": {
+     "#a3a0ff": ".:"
+    }
+   }
+  },
+  {
+   "name": "Frost Flail",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "The chain is so cold that it rings.",
+   "evolved": false,
+   "art": {
+    "picture": "      * | *\n  o-o--(#)--\n o    * | *\n |  *   '   *\n |\n[ ]\n[_]",
+    "colors": {
+     "#8fdcff": "*#"
+    }
+   }
+  },
+  {
+   "name": "Magnet Flail",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "It always swings back to you.",
+   "evolved": false,
+   "art": {
+    "picture": "     .------.\n  o-o|NN  SS|\n o   |N|--|S|\n |   |N|  |S|\n |   '-'  '-'\n[ ]\n[_]",
+    "colors": {
+     "#ff5548": "N",
+     "#8fdcff": "S"
+    }
+   }
+  },
+  {
+   "name": "Buzz Flail",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "One note, held forever.",
+   "evolved": false,
+   "art": {
+    "picture": "     ~  \\|/  ~\n  o-o--(o_o) )\n o   ~  /|\\ ) )\n |    ~  ~  )\n |\n[ ]\n[_]"
+   }
+  },
+  {
+   "name": "Toxic Censer",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "It smells like a warning.",
+   "evolved": false,
+   "art": {
+    "picture": "|   ~  ~\n|  ~  ~  ~\no-o-.___.\n    |@ @|\n   /| @ |\\\n   \\|@_@|/\n     \\_/",
+    "colors": {
+     "#d484ff": "~@"
+    }
+   }
+  },
+  {
+   "name": "Ember Chain",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "Every link is a fuse.",
+   "evolved": false,
+   "art": {
+    "picture": "   *o*o*\n *o     o*\n*o       o*\n |     .-*-.\n |    ( *** )\n |     '-*-'\n |",
+    "colors": {
+     "#ff5548": "*o"
+    }
+   }
+  },
+  {
+   "name": "Wrecking Ball",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "Structural advice, delivered in person.",
+   "evolved": false,
+   "art": {
+    "picture": "\\\n \\\n  o\n   o\n    .###.\n   #######\n   #######\n    '###'",
+    "colors": {
+     "#ffa343": "#"
+    }
+   }
+  },
+  {
+   "name": "Storm Ball",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "Keep it moving or it finds you.",
+   "evolved": false,
+   "art": {
+    "picture": "|      z   z\no     .---. z\n o-o-(  *  )\n  z  ( *** )\n     (  *  ) z\n    z '---'",
+    "colors": {
+     "#ffe34d": "z*"
+    }
+   }
+  },
+  {
+   "name": "Echo Chain",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "You hear it land twice.",
+   "evolved": false,
+   "art": {
+    "picture": "|\no-o-o\n    |  ( (\n  .-+-.  ( (\n ( ### ) ) )\n  '---'  ) )\n       ( (",
+    "colors": {
+     "#a3a0ff": "()"
+    }
+   }
+  },
+  {
+   "name": "Thorn Whip",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "Cut from the garden. It has not stopped growing.",
+   "evolved": false,
+   "art": {
+    "picture": "   ^.--<--.\n & /  .-.  \\>\n< |  ( & )  |\n   \\  '-'  /^\n ^  '--.--'\n __&__/ <\n|____/",
+    "colors": {
+     "#d484ff": "^<>",
+     "#5dffc0": "&"
+    }
+   }
+  },
+  {
+   "name": "Live Cable",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "Five meters of bad wiring.",
+   "evolved": false,
+   "art": {
+    "picture": "   .-------.  z\n  (  .---.  )*\n   \\(     )/ z\n    '--.--'\n  .----'\n _|_\n|= =|",
+    "colors": {
+     "#ffe34d": "z*"
+    }
+   }
+  },
+  {
+   "name": "Data Lash",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "Every crack of it copies something.",
+   "evolved": false,
+   "art": {
+    "picture": "   .-0-1-1-.\n  1         0\n  0  .-1-.  1\n   \\ 0   /  0\n __ '---' .1\n|==|0-1-0-'\n'--'"
+   }
+  },
+  {
+   "name": "Cold Cable",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "Stiff until it is not.",
+   "evolved": false,
+   "art": {
+    "picture": " *.-~-.*\n /     \\   *\n|*     /*\n \\   .'\n  '.'  *\n *__\\\n |__|",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Acid Lash",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "The drops do most of the work.",
+   "evolved": false,
+   "art": {
+    "picture": "   __   o\n .'  '.   .\n/  /\\  \\ o\n| |  \\  '._o\n| |   '-.__>\n|_|  o   .",
+    "colors": {
+     "#d484ff": "o."
+    }
+   }
+  },
+  {
+   "name": "Fiber Whip",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "The fastest thing in the building.",
+   "evolved": false,
+   "art": {
+    "picture": "            *\n   .---.   /*\n  /     \\_/ *\n |  .-.___.-*\n  \\ \\      \\*\n __\\_\\      *\n|____|",
+    "colors": {
+     "#5dffc0": "*"
+    }
+   }
+  },
+  {
+   "name": "Jumper Cable",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "Red on dead. Black on worse.",
+   "evolved": false,
+   "art": {
+    "picture": "<(__.-.  .-.__)>\n    |  \\/  |\n z  |  /\\  |  z\n    '-'  '-'\n     \\    /\n z    )  (    z\n     /____\\",
+    "colors": {
+     "#ffe34d": "z"
+    }
+   }
+  },
+  {
+   "name": "Tail Recursion",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "To crack it, first crack it.",
+   "evolved": false,
+   "art": {
+    "picture": ".-----------.\n| .-------. |\n| | .---. | |\n| | | @ | | |\n| | '-- ' | |\n| '-------' |\n|__",
+    "colors": {
+     "#a3a0ff": "@"
+    }
+   }
+  },
+  {
+   "name": "Volt Bow",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "It hums louder the longer you hold the string.",
+   "evolved": false,
+   "art": {
+    "picture": "   .-.  z\n  /   \\.\n |     \\ z\n--------|--->\n |     / z\n  \\   /'\n   '-'  z",
+    "colors": {
+     "#ffe34d": "z->"
+    }
+   }
+  },
+  {
+   "name": "Coil Crossbow",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "Slow to wind, hard to argue with.",
+   "evolved": false,
+   "art": {
+    "picture": "    .---.\n   /  |  \\\n==@@@@|====>\n   \\  |  /\n    '-|-'\n   ___|\n  |__/"
+   }
+  },
+  {
+   "name": "Relay Bow",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "Each arrow tells the next one where to go.",
+   "evolved": false,
+   "art": {
+    "picture": "  __\n    \\  |  *\n->---\\-|->\n-->---||-->\n->---/-|->\n  __/  |  *"
+   }
+  },
+  {
+   "name": "Ember Recurve",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "The string is a heating coil.",
+   "evolved": false,
+   "art": {
+    "picture": "   __\n  /  \\ ~\n |    \\\n |  ~  \\ *\n-+------\\-*>\n |  ~  / *\n |    /\n  \\__/ ~",
+    "colors": {
+     "#ff5548": "*~>"
+    }
+   }
+  },
+  {
+   "name": "Frost String",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "It sings one very high note.",
+   "evolved": false,
+   "art": {
+    "picture": "  _*_\n    \\*\\\n  *  \\ |\n--*---)|-->\n  *  / |\n   _/*/\n  *",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Spore Bow",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "Aim for the lungs, if it has any.",
+   "evolved": false,
+   "art": {
+    "picture": "  .--.\n   \\  '. o\n    \\ @ \\  .\n----@@@@->o\n    / @ /  .\n   /  .' o\n  '--'",
+    "colors": {
+     "#d484ff": "o@."
+    }
+   }
+  },
+  {
+   "name": "Latency Bow",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "The arrow lands after the argument is over.",
+   "evolved": false,
+   "art": {
+    "picture": " \\\\\n  \\\\ . . . .\n   \\\\\n.:.:||-:-:->\n   //\n  // . . . .\n //",
+    "colors": {
+     "#a3a0ff": ".:"
+    }
+   }
+  },
+  {
+   "name": "Twin Limb",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "Two strings, one opinion.",
+   "evolved": false,
+   "art": {
+    "picture": " __      __\n   \\    \\\n----)>---)>\n   /    /\n   \\    \\\n----)>---)>\n __/  __/",
+    "colors": {
+     "#ffa343": ">"
+    }
+   }
+  },
+  {
+   "name": "Spark Pistol",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "The safety fell off years ago.",
+   "evolved": false,
+   "art": {
+    "picture": "   __________________\n  /_|_|_|_|__________|===o  *\n |  [z z z] _________|===o z*\n |_   _____/  ''     *\n  /  /(  )\n /  /  ''\n/__/",
+    "colors": {
+     "#ffe34d": "*z"
+    }
+   }
+  },
+  {
+   "name": "Rail Rifle",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "Two rails, one straight line, no second opinion.",
+   "evolved": false,
+   "art": {
+    "picture": "          .-=====-.\n          '--| |--'\n ______.-----+-+----.______________________\n|     | [] [] [] [] |======================|\n|   __|_____________|-  -  -  -  -  -  -  -  ->\n|  /   |  /\\  |  |  |======================|\n|_/    /_/  '-'  |__|"
+   }
+  },
+  {
+   "name": "Capacitor Cannon",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "It saves up. Then it does not.",
+   "evolved": false,
+   "art": {
+    "picture": "        _||__||__||_\n ______|##||##||##|_|__________\n|      |##||##||##| |          \\__\n|   +  |##||##||##| |  +   +    __)\n|  ____|__________|_|__________/\n|_/  /  / |__|   \\  \\\n    /__/          \\__\\"
+   }
+  },
+  {
+   "name": "Cryo Blaster",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "Set to stun. The other setting is broken.",
+   "evolved": false,
+   "art": {
+    "picture": "         .--------.\n _______/ ~ ~ ~ ~ \\_____________    *\n|      | ~ ~ ~ ~ ~ |____________)-  * *\n|  ____|___________|____________)- * *\n|_/  /  /|    |\\  \\  ''       *\n    /  / '----' \\__   /__/",
+    "colors": {
+     "#8fdcff": "*~"
+    }
+   }
+  },
+  {
+   "name": "Acid Sprayer",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "Works on limescale, armor and hope.",
+   "evolved": false,
+   "art": {
+    "picture": "       .-------.\n       | o : o |      __\n ______|_:_o_:_|_____|  \\   . o\n|      [ ]  [ ] _____|  |) o . :\n|  ____________/     |__/   : o\n|_/  /  /  | |        ''   . o\n    /__/   |_|",
+    "colors": {
+     "#d484ff": "o.:"
+    }
+   }
+  },
+  {
+   "name": "Pulse Repeater",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "It only knows one word, and it says it a lot.",
+   "evolved": false,
+   "art": {
+    "picture": "      ____________________\n ____/ |==|==|==|==|==|  _\\________\n|      |==|==|==|==|==| |__________)- - -\n|   ___|==|==|==|==|==|_|__________)- - -\n|__/  /  / |      |  /__\\\n     /__/  | [oo] |\n           '------'",
+    "colors": {
+     "#ffe34d": "=-"
+    }
+   }
+  },
+  {
+   "name": "Flare Gun",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "For emergencies. This counts.",
+   "evolved": false,
+   "art": {
+    "picture": "   _________________       * *\n  /_|      _________\\__  *  |  *\n |  |     |  ____    __)  --*--\n |__ _____|_/      *  |  *\n  /  /( )                  * *\n /  /  '\n/__/",
+    "colors": {
+     "#ff5548": "*"
+    }
+   }
+  },
+  {
+   "name": "Packet Launcher",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "Delivery confirmed on impact.",
+   "evolved": false,
+   "art": {
+    "picture": "      __________________________\n ____/  ____   ____   ____      \\\n|      |[##]| |[##]| |[##]|  === |  [##]\n|   ___|____|_|____|_|____|  === |  [##]\n|__/ \\__________________________/\n      /  /    |  |\n     /__/     |__|",
+    "colors": {
+     "#ffa343": "[]#"
+    }
+   }
+  },
+  {
+   "name": "Lantern Staff",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "The only light down here that is on your side.",
+   "evolved": false,
+   "art": {
+    "picture": "  .---.\n /  _  \\\n|  /_\\\n| |***|\n| |***|\n|  '-'\n|\n|",
+    "colors": {
+     "#ffe34d": "*"
+    }
+   }
+  },
+  {
+   "name": "Root Staff",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "Plant it, and the floor remembers being soil.",
+   "evolved": false,
+   "art": {
+    "picture": " & .-. &\n  (   )\n&  \\ /  &\n    |&\n   &|\n    |\n  ./|\\.\n / / \\ \\",
+    "colors": {
+     "#5dffc0": "&"
+    }
+   }
+  },
+  {
+   "name": "Beacon Staff",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "Someone, somewhere, can see this.",
+   "evolved": false,
+   "art": {
+    "picture": "( ( * ) )\n ( /_\\ )\n   |||\n   /|\\\n    |\n    |\n    |\n    |",
+    "colors": {
+     "#ff5548": "*",
+     "#ffe34d": ")("
+    }
+   }
+  },
+  {
+   "name": "Frost Rod",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "Somewhere, a freezer is missing its core.",
+   "evolved": false,
+   "art": {
+    "picture": "  *  .  *\n   \\ | /\n*--[ * ]--*\n   / | \\\n  *  |  *\n     |\n     |\n     |",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Spore Crook",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "The flock is very, very small.",
+   "evolved": false,
+   "art": {
+    "picture": "  .---.\n /  o  \\\n|  .-.  |\n o | o\\_/\n   |   o\n   | o\n   |\n   |",
+    "colors": {
+     "#d484ff": "o"
+    }
+   }
+  },
+  {
+   "name": "Ground Rod",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "Every bad charge ends here.",
+   "evolved": false,
+   "art": {
+    "picture": "    _\n   |_|\n z  |  z\n   z|z\n    |\n____|____\n  __|__\n    |",
+    "colors": {
+     "#ffe34d": "z"
+    }
+   }
+  },
+  {
+   "name": "Root Wand",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "Type carefully. It does what you say.",
+   "evolved": false,
+   "art": {
+    "picture": ".-------.\n| #>_   |\n|       |\n'---+---'\n    |\n    |\n    |\n    |",
+    "colors": {
+     "#5dffc0": "#>_"
+    }
+   }
+  },
+  {
+   "name": "Eclipse Staff",
+   "slot": "weapon",
+   "itemClass": "Staffs",
+   "text": "It borrows light and does not return it.",
+   "evolved": false,
+   "art": {
+    "picture": "  \\ .---. /\n   / ####\\\n--| ##### |--\n   \\ ####/\n  / '---' \\\n      |\n      |\n      |",
+    "colors": {
+     "#a3a0ff": "#"
+    }
+   }
+  },
+  {
+   "name": "Visor Helm",
+   "slot": "helmet",
+   "itemClass": "Helmets",
+   "text": "Shows you a little more than your eyes would.",
+   "evolved": false,
+   "art": {
+    "picture": "   _______\n .'       '.\n/  _______  \\\n| |=======|>|\n| '-------' |\n \\  .---.  /\n  '-'   '-'"
+   }
+  },
+  {
+   "name": "Antenna Helm",
+   "slot": "helmet",
+   "itemClass": "Helmets",
+   "text": "Picks up three stations and one warning.",
+   "evolved": false,
+   "art": {
+    "picture": "( ( . ) )\n    |\n  __|__   \\ .\n /     \\  |/\n|  ___  |_|\n| |___| |\n \\_____/"
+   }
+  },
+  {
+   "name": "Scout Hood",
+   "slot": "helmet",
+   "itemClass": "Helmets",
+   "text": "Soft, dark and very quiet.",
+   "evolved": false,
+   "art": {
+    "picture": "     /\\\n   .'  '.\n  /  __  \\\n /  /  \\  \\\n|  | .. |  |\n|   \\__/   |\n \\_/    \\_/"
+   }
+  },
+  {
+   "name": "Mirror Visor",
+   "slot": "helmet",
+   "itemClass": "Helmets",
+   "text": "They see themselves coming.",
+   "evolved": false,
+   "art": {
+    "picture": "   _______\n .'       '.\n| .-------. |\n| |// / //| |\n| | / // /| |\n \\'-------'/\n  '-.___.-'"
+   }
+  },
+  {
+   "name": "Static Crown",
+   "slot": "helmet",
+   "itemClass": "Helmets",
+   "text": "Heavy is the head, and so is the hair standing on end.",
+   "evolved": false,
+   "art": {
+    "picture": " z   *   z\n/\\  /z\\  /\\\n| \\/   \\/ |\n|  *   *  |\n|=========|\n |       |\n '-------'"
+   }
+  },
+  {
+   "name": "Plated Vest",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "Four plates, eleven rivets, one previous owner.",
+   "evolved": false,
+   "art": {
+    "picture": ".--.   .--.\n|  \\___/  |\n|o--o|o--o|\n||__|||__||\n|o--o|o--o|\n |__|||__|\n '---^---'"
+   }
+  },
+  {
+   "name": "Coil Harness",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "Push it and it pushes back.",
+   "evolved": false,
+   "art": {
+    "picture": "\\\\       //\n \\\\ .-. //\n @@@| |@@@\n  \\\\'-'//\n @@@@@@@@@\n  // | \\\\\n //  |  \\\\"
+   }
+  },
+  {
+   "name": "Fiber Cloak",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "Light runs along every thread.",
+   "evolved": false,
+   "art": {
+    "picture": "    .---.\n  .'  o  '.\n / : /|\\ : \\\n/ : / | \\ : \\\n|: /: | :\\ :|\n| : : | : : |\n'-'-'-'-'-'-'"
+   }
+  },
+  {
+   "name": "Bark Plate",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "It grew into the shape of someone. Close enough.",
+   "evolved": false,
+   "art": {
+    "picture": "&.--.   .--.\n |) \\___/ (|\n |( )) ( ))| &\n |)) ( )) (|\n | ( )) ( )|\n& \\)) ( )/\n   '-.-.-'",
+    "colors": {
+     "#5dffc0": "&"
+    }
+   }
+  },
+  {
+   "name": "Thorn Mail",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "Hugs are out of the question.",
+   "evolved": false,
+   "art": {
+    "picture": "^.--. ^ .--.^\n<|  \\___/  |>\n<|x x x x x|>\n |>x x x x<|\n<|x x x x x|>\n \\ x x x x /\n  '-v-v-v-'"
+   }
+  },
+  {
+   "name": "Battery Vest",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "Do not get it wet. Do not ask what happens.",
+   "evolved": false,
+   "art": {
+    "picture": ".--.   .--.\n|  \\___/  |\n| [+] [+] |\n| |#| |#| |\n| |#| |#| |\n| |_| |_| |\n \\___|___/"
+   }
+  },
+  {
+   "name": "Grip Glove",
+   "slot": "gauntlets",
+   "itemClass": "Gauntlets",
+   "text": "Lets go when you do, and not before.",
+   "evolved": false,
+   "art": {
+    "picture": " _ _ _ _\n|:|:|:|:|\n|:|:|:|:|_\n| ::::: | |\n| ::::: / /\n|______/_/\n|______|"
+   }
+  },
+  {
+   "name": "Knuckle Guard",
+   "slot": "gauntlets",
+   "itemClass": "Gauntlets",
+   "text": "Four small opinions, delivered at once.",
+   "evolved": false,
+   "art": {
+    "picture": " .-..-..-..-.\n |#||#||#||#|\n.'--''--''-'|\n|  _______  |\n| (_______) |\n'-----------'"
+   }
+  },
+  {
+   "name": "Wrist Coil",
+   "slot": "gauntlets",
+   "itemClass": "Gauntlets",
+   "text": "Warm on cold days. Too warm on others.",
+   "evolved": false,
+   "art": {
+    "picture": "  _ _ _\n | | | |_\n |     | |\n |_____|/ *\n(~~~~~~~)\n(~~~~~~~) *\n(~~~~~~~)"
+   }
+  },
+  {
+   "name": "Spike Cuffs",
+   "slot": "gauntlets",
+   "itemClass": "Gauntlets",
+   "text": "For people who talk with their hands.",
+   "evolved": false,
+   "art": {
+    "picture": "    _ _ _\n ^ | | | |_\n | |     | |\n<==|_____|/=>\n<==|     |==>\n<==|_____|==>"
+   }
+  },
+  {
+   "name": "Relay Glove",
+   "slot": "gauntlets",
+   "itemClass": "Gauntlets",
+   "text": "The left one knows what the right one is doing.",
+   "evolved": false,
+   "art": {
+    "picture": " _ _      _ _\n| | |    | | |\n|   |*--*|   |\n| o |    | o |\n|   |*--*|   |\n|___|    |___|"
+   }
+  },
+  {
+   "name": "Ground Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "Thick soles. Lightning finds someone else.",
+   "evolved": false,
+   "art": {
+    "picture": "  ______\n |      |\n |  /|  |\n |  '/  |___\n |          \\\n[============]\n[____________]"
+   }
+  },
+  {
+   "name": "Spring Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "The first step is always further than you think.",
+   "evolved": false,
+   "art": {
+    "picture": " ____\n|    |\n|    |___\n|________)\n \\  /  \\\n /  \\  /\n=========="
+   }
+  },
+  {
+   "name": "Quiet Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "Nobody has ever reviewed them, because nobody heard.",
+   "evolved": false,
+   "art": {
+    "picture": "  ____\n |~~~~|\n |    |\n |  . '--.\n |  .  .  )\n '-------'\n. . . . . ."
+   }
+  },
+  {
+   "name": "Shadow Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "They leave before you do.",
+   "evolved": false,
+   "art": {
+    "picture": "   ____\n  |    |  ##\n  |    | ###\n  |    '--.##\n  |_______)##\n ##########\n########"
+   }
+  },
+  {
+   "name": "Magnet Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "Walk on walls, if the walls are steel.",
+   "evolved": false,
+   "art": {
+    "picture": "  ____\n |    |\n |    |____\n |_________)\n [N]     [S]\n  | | | | |\n=============",
+    "colors": {
+     "#ff5548": "NS",
+     "#ffe34d": "|"
+    }
+   }
+  },
+  {
+   "name": "Skid Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "All speed, no brakes.",
+   "evolved": false,
+   "art": {
+    "picture": "      ____\n---  |    |\n  -- |    |___\n---- |________)\n --- (o)  (o)\n_____________"
+   }
+  },
+  {
+   "name": "Scout Drone",
+   "slot": "tool",
+   "itemClass": "Drones",
+   "text": "Flies ahead and comes back with bad news.",
+   "evolved": false,
+   "art": {
+    "picture": "--+--   --+--\n   \\_____/\n  /  (o)  \\\n  \\___.___/\n     . .\n    .   .\n   .     ."
+   }
+  },
+  {
+   "name": "Repair Drone",
+   "slot": "tool",
+   "itemClass": "Drones",
+   "text": "It cannot fix everything. It will try.",
+   "evolved": false,
+   "art": {
+    "picture": "--o--   --o--\n   \\_____/\n  /  _+_  \\\n |  +++++  |\n  \\___+___/\n   //   \\\\\n  (/     \\)",
+    "colors": {
+     "#5dffc0": "+"
+    }
+   }
+  },
+  {
+   "name": "Decoy Drone",
+   "slot": "tool",
+   "itemClass": "Drones",
+   "text": "Looks like you, if you squint.",
+   "evolved": false,
+   "art": {
+    "picture": "   --+--\n .---|---.\n|  O   O  |\n|   ---   |\n '--. .--'\n~  /| |\\  ~\n  ~ ~ ~ ~"
+   }
+  },
+  {
+   "name": "Ice Drone",
+   "slot": "tool",
+   "itemClass": "Drones",
+   "text": "Keeps drinks cold and enemies slow.",
+   "evolved": false,
+   "art": {
+    "picture": "==+==   ==+==\n   \\_____/\n  /* (O) *\\\n  \\___*___/\n   V V V V\n  *   V   *\n    *   *",
+    "colors": {
+     "#8fdcff": "*V"
+    }
+   }
+  },
+  {
+   "name": "Spark Drone",
+   "slot": "tool",
+   "itemClass": "Drones",
+   "text": "Tiny, loud and completely loyal.",
+   "evolved": false,
+   "art": {
+    "picture": "  \\\\   //\nz  \\\\_//  z\n  .(o o).\n /=|===|=\\\n  '.===.'\nz    V    z",
+    "colors": {
+     "#ffe34d": "zo"
+    }
+   }
+  },
+  {
+   "name": "Pulse Shield",
+   "slot": "tool",
+   "itemClass": "Shields",
+   "text": "Blocks on the beat.",
+   "evolved": false,
+   "art": {
+    "picture": ".---------.\n|         |\n|   /\\    |\n|__/  \\  _|\n|      \\/ |\n \\       /\n  '--v--'"
+   }
+  },
+  {
+   "name": "Wall Panel",
+   "slot": "tool",
+   "itemClass": "Shields",
+   "text": "Part of a wall. The best part.",
+   "evolved": false,
+   "art": {
+    "picture": ".-----------.\n|o___|____o_|\n|__|____|___|\n|____|____|_|\n|__|____|___|\n|o___|____o_|\n'-----------'"
+   }
+  },
+  {
+   "name": "Bubble Field",
+   "slot": "tool",
+   "itemClass": "Shields",
+   "text": "Pops for others. Never for you.",
+   "evolved": false,
+   "art": {
+    "picture": "   .-\"\"\"-.\n .'  o    '.\n/  O    .   \\\n|      o  O |\n\\  .  O     /\n '.     o .'\n   '-...-'",
+    "colors": {
+     "#6aa9ff": "oO."
+    }
+   }
+  },
+  {
+   "name": "Coolant Tank",
+   "slot": "tool",
+   "itemClass": "Shields",
+   "text": "Drink responsibly. Actually, do not drink it.",
+   "evolved": false,
+   "art": {
+    "picture": " __[=]__\n/       \\\n|~~*~~~~|\n|~~~~~*~|=o\n|*~~~~~~| |\n|~~~*~~~| |\n\\_______/",
+    "colors": {
+     "#8fdcff": "~*"
+    }
+   }
+  },
+  {
+   "name": "Mirror Shield",
+   "slot": "tool",
+   "itemClass": "Shields",
+   "text": "Returns everything to its sender.",
+   "evolved": false,
+   "art": {
+    "picture": " ___________\n|  //    // |\n| //    //  |\n|//    //  /|\n \\    //  //\n  \\  //  //\n   '--v--'"
+   }
+  },
+  {
+   "name": "Wall Scanner",
+   "slot": "tool",
+   "itemClass": "Scanners",
+   "text": "Finds studs, pipes and weak spots.",
+   "evolved": false,
+   "art": {
+    "picture": ".----.  |  |\n|[##]|..|x |\n|    |..|  |\n| () |..| x|\n|    |..|  |\n'----'  |  |"
+   }
+  },
+  {
+   "name": "Loot Finder",
+   "slot": "tool",
+   "itemClass": "Scanners",
+   "text": "Beeps at anything shiny, including you.",
+   "evolved": false,
+   "art": {
+    "picture": ".--.\n|::|\\\n'--' \\\n      \\\n  * .--\\--.\n $ (  ---  )\n*$$ '-----'",
+    "colors": {
+     "#ffe34d": "$*"
+    }
+   }
+  },
+  {
+   "name": "Key Reader",
+   "slot": "tool",
+   "itemClass": "Scanners",
+   "text": "Every lock has a rhythm.",
+   "evolved": false,
+   "art": {
+    "picture": ".---------.\n| # # # # |\n| ## # ## |\n|---------|\n|   (o)   |\n|   /_\\   |\n'---------'"
+   }
+  },
+  {
+   "name": "Echo Scanner",
+   "slot": "tool",
+   "itemClass": "Scanners",
+   "text": "Ask a question. Hear it twice.",
+   "evolved": false,
+   "art": {
+    "picture": "    .---.\n( ( | O | ) )\n (( |---| ))\n( ( | O | ) )\n    |---|\n    |:::|\n    '---'"
+   }
+  },
+  {
+   "name": "Heat Scanner",
+   "slot": "tool",
+   "itemClass": "Scanners",
+   "text": "Warmer. Warmer. Too warm.",
+   "evolved": false,
+   "art": {
+    "picture": ".---------.\n|...+++...|\n|..+###+..|\n|..+###+..|\n|...+++...|\n'---. .---'\n    |_|",
+    "colors": {
+     "#ff5548": "#",
+     "#ffa343": "+",
+     "#ffe34d": "."
+    }
+   }
+  },
+  {
+   "name": "Snare Mine",
+   "slot": "tool",
+   "itemClass": "Traps",
+   "text": "Leave it where they will be in a second.",
+   "evolved": false,
+   "art": {
+    "picture": "    \\ | /\n   .-'''-.\n--/   *   \\--\n |  *****  |\n--\\   *   /--\n   '-...-'\n    / | \\",
+    "colors": {
+     "#ff5548": "*"
+    }
+   }
+  },
+  {
+   "name": "Shock Tile",
+   "slot": "tool",
+   "itemClass": "Traps",
+   "text": "One loose tile in a very long floor.",
+   "evolved": false,
+   "art": {
+    "picture": "  ___________\n /   /z /   /\n/___/__/z__/\nz  / z/   / z\n__/__/___/\n /  z/   /\n'--------'",
+    "colors": {
+     "#ffe34d": "z"
+    }
+   }
+  },
+  {
+   "name": "Foam Canister",
+   "slot": "tool",
+   "itemClass": "Traps",
+   "text": "Expands to fill any argument.",
+   "evolved": false,
+   "art": {
+    "picture": " _[]=  o\n|    |oO\n|FOAM| Oo\n|    |oOo\n|    |OoOo\n|____|oOoO\n'----'"
+   }
+  },
+  {
+   "name": "Seed Trap",
+   "slot": "tool",
+   "itemClass": "Traps",
+   "text": "Just add enemy.",
+   "evolved": false,
+   "art": {
+    "picture": "   & . &\n    \\|/ &\n &   |  /\n/\\/\\/|\\/\\/\\\n\\   @@@   /\n \\  @@@  /\n  '-----'",
+    "colors": {
+     "#d484ff": "@",
+     "#5dffc0": "&"
+    }
+   }
+  },
+  {
+   "name": "Ice Trap",
+   "slot": "tool",
+   "itemClass": "Traps",
+   "text": "Looks like floor. Is not floor.",
+   "evolved": false,
+   "art": {
+    "picture": "   ^   ^\n  /*\\ /*\\  ^\n /* */ * \\/*\\\n/  *  *  * * \\\n'-------------'\n \\  *    *  /\n  '--------'",
+    "colors": {
+     "#8fdcff": "*^"
+    }
+   }
+  },
+  {
+   "name": "Tripwire",
+   "slot": "tool",
+   "itemClass": "Traps",
+   "text": "Thin, patient, attached to something loud.",
+   "evolved": false,
+   "art": {
+    "picture": " _         _\n|o|-------|o|\n| |       | |\n| |-------| |\n| |  (!)  | |\n|_|-------|_|\n/_\\       /_\\"
+   }
+  },
+  {
+   "name": "Lag Spike",
+   "slot": "tool",
+   "itemClass": "Clocks",
+   "text": "Everything is fine. It is just taking a moment.",
+   "evolved": false,
+   "art": {
+    "picture": "      /\\\n     /  \\\n    /    \\\n___/      \\  /\\__\n           \\/\n[ 9999 ms ]"
+   }
+  },
+  {
+   "name": "Interrupt Switch",
+   "slot": "tool",
+   "itemClass": "Clocks",
+   "text": "Excuse me. Excuse me. Excuse me.",
+   "evolved": false,
+   "art": {
+    "picture": ".-------.\n|  /!\\  |\n|  ===  |\n| |   | |\n| |ON | |\n| |___| |\n'-------'"
+   }
+  },
+  {
+   "name": "Task Scheduler",
+   "slot": "tool",
+   "itemClass": "Clocks",
+   "text": "It has you down for 3:15. Do not be late.",
+   "evolved": false,
+   "art": {
+    "picture": " _|_____|_\n|=========|\n|x|x|x|#|#|\n|x|x|#|#| |\n|#|#| | | |\n|_|_|_|_|_|"
+   }
+  },
+  {
+   "name": "Plasma Edge",
+   "slot": "weapon",
+   "itemClass": "Swords",
+   "text": "The arc met the fuse, and neither of them let go.",
+   "evolved": true,
+   "art": {
+    "picture": "    * . /|\n   .   / |*\n  *   /~/ .\n .   /~/ *\n \\  /~/ .\n* \\/~/\n  /\\\\  *\n *  '",
+    "colors": {
+     "#ff5548": "*.~"
+    }
+   }
+  },
+  {
+   "name": "Storm Array",
+   "slot": "weapon",
+   "itemClass": "Bows",
+   "text": "Every arrow is a weather report.",
+   "evolved": true,
+   "art": {
+    "picture": "__   .--.  __\n  \\ (    ) |\n---\\-'--'--|->\n|   \\ / /  ||\n---- X /---|->\n|   / \\    ||\n---/---\\---|->\n__/  z    _|",
+    "colors": {
+     "#ffe34d": "->z"
+    }
+   }
+  },
+  {
+   "name": "Quake Driver",
+   "slot": "weapon",
+   "itemClass": "Hammers",
+   "text": "An engine that only knows one direction.",
+   "evolved": true,
+   "art": {
+    "picture": ".----------.\n|[##]||[##]|\n|[##]||[##]|\n'----||----'\n \\   ||   /\n__\\/\\||/\\/__\n__/\\_||_/\\__",
+    "colors": {
+     "#ffa343": "#"
+    }
+   }
+  },
+  {
+   "name": "Singularity Rifle",
+   "slot": "weapon",
+   "itemClass": "Blasters",
+   "text": "It does not fire. It invites.",
+   "evolved": true,
+   "art": {
+    "picture": "           .-=====-.\n           '--| |--'              . .\n _______.-----+-+-----.________  ( @ )\n|      | .. ( @ ) ..  |________)--' '\n|   ___|______________|________)-( @ )\n|  /  /  / |  | \\_______/         ' '\n|_/  /__/  |__|",
+    "colors": {
+     "#a3a0ff": "@.'"
+    }
+   }
+  },
+  {
+   "name": "Glacier Engine",
+   "slot": "weapon",
+   "itemClass": "Flails",
+   "text": "Very slow. Also completely unstoppable.",
+   "evolved": true,
+   "art": {
+    "picture": "    /\\  /\\\n __/* \\/ *\\__\n/  /\\ [] /\\  \\\n\\ /* \\||/ *\\ /\n \\\\__/||\\__//\n  \\  *||*  /\n   '--||--'",
+    "colors": {
+     "#8fdcff": "*"
+    }
+   }
+  },
+  {
+   "name": "Venom Loop",
+   "slot": "weapon",
+   "itemClass": "Whips",
+   "text": "Written in green, runs forever.",
+   "evolved": true,
+   "art": {
+    "picture": "   .-----.\n .' .---. '.\n/  /  ,  \\  \\\n|  | (~~--< |\n\\  \\  '  /  /\n '. '---'  /\n   '--<oo>'\n      ' '",
+    "colors": {
+     "#d484ff": "~<>o"
+    }
+   }
+  },
+  {
+   "name": "Oracle Helm",
+   "slot": "helmet",
+   "itemClass": "Helmets",
+   "text": "It already knows what you are about to read.",
+   "evolved": true,
+   "art": {
+    "picture": " \\   |   /\n  .-----.\n / .---. \\\n| (  O  ) |\n|  '---'  |\n| |=====| |\n \\_______/",
+    "colors": {
+     "#5dffc0": "O="
+    }
+   }
+  },
+  {
+   "name": "Hedgehog Array",
+   "slot": "chest",
+   "itemClass": "Chestplates",
+   "text": "Round on the inside.",
+   "evolved": true,
+   "art": {
+    "picture": "\\ | \\|/ | /\n-.--. .--.-\n\\|\\ \\_/ /|/\n--|--+--|--\n/|/  |  \\|\\\n--\\__|__/--\n/ | /|\\ | \\",
+    "colors": {
+     "#ffa343": "+-"
+    }
+   }
+  },
+  {
+   "name": "Titan Grip",
+   "slot": "gauntlets",
+   "itemClass": "Gauntlets",
+   "text": "Opens any jar. Opens any door. Opens any wall.",
+   "evolved": true,
+   "art": {
+    "picture": " __ __ __\n|##|##|##|__\n|##|##|##|##|\n|[=======]##|\n|  TITAN    |\n \\_________/\n |#########|",
+    "colors": {
+     "#ffa343": "#"
+    }
+   }
+  },
+  {
+   "name": "Eclipse Boots",
+   "slot": "boots",
+   "itemClass": "Boots",
+   "text": "For one step, there is no light at all.",
+   "evolved": true,
+   "art": {
+    "picture": "   .-\"\"\"-.\n .'  ###  '.\n/  #######  \\\n|  #######  |\n\\  ##### ___/\n '.  |      \\\n   '-|_______)",
+    "colors": {
+     "#a3a0ff": "#"
+    }
+   }
+  },
+  {
+   "name": "Hive Drone",
+   "slot": "tool",
+   "itemClass": "Drones",
+   "text": "It left as one. It came back as many.",
+   "evolved": true,
+   "art": {
+    "picture": "   =+=  =+=\n __\\o/__\\o/__\n/  \\__/\\__/  \\\n\\__/ @\\/@ \\__/\n/  \\__/\\__/  \\\n\\__/  \\/  \\__/\n =+=      =+=",
+    "colors": {
+     "#ffe34d": "@+="
+    }
+   }
+  },
+  {
+   "name": "Aegis Field",
+   "slot": "tool",
+   "itemClass": "Shields",
+   "text": "Nothing gets in. Bring snacks.",
+   "evolved": true,
+   "art": {
+    "picture": "   .-'''''-.\n .'  _____  '.\n/  .' .-. '.  \\\n| |  ( * )  | |\n\\  '._'-'_.'  /\n '.    |    .'\n   '-..v..-'",
+    "colors": {
+     "#6aa9ff": "*'."
+    }
+   }
+  },
+  {
+   "name": "Real-Time Kernel",
+   "slot": "tool",
+   "itemClass": "Clocks",
+   "text": "Now means now.",
+   "evolved": true,
+   "art": {
+    "picture": "   .-*-*-.\n -/   |   \\-\n-|  > | >> |-\n-|    '--* |-\n-|  >>>    |-\n -\\       /-\n   '-----'"
+   }
+  }
+ ]
+}
