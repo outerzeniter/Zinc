@@ -321,7 +321,7 @@ export const features: Feature[] = [
         lead: 'Playing with friends will happen on a Circuit of its own. It will never connect to the solo ones, so studying alone doesn’t mean missing part of your game.',
         illustration: 'twoCircuits',
         columns: [
-          { title: 'Solo Circuits', body: ['The complete game for one explorer, and out now. Every room, boss and upgrade can be reached alone.'] },
+          { title: 'Solo Circuits', body: ['The complete game for one explorer. Every room, boss and upgrade can be reached alone.'] },
           { title: 'Party Circuit', body: ['A different map with its own rooms and bosses. Friends will pool their study sessions to power it up.'] },
           { title: 'No pressure to switch', body: ['Progress on one will never unlock or block the other. Play either, or both.'] },
         ],

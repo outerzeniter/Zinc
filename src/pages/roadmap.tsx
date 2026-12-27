@@ -14,12 +14,13 @@ export default function RoadmapPage() {
         <title>Roadmap | Zincintic</title>
         <meta
           name="description"
-          content="The four Circuits in Zincintic today, and what is planned next."
+          content="The four Circuits of the first release of Zincintic, and what is planned after it."
         />
       </Head>
       <GlowHeading>Roadmap</GlowHeading>
       <p style={{ maxWidth: '42rem' }}>
-        The first release has four Circuits, each with its own layout, bosses and items. After that comes
+        The first release will have four Circuits, each with its own layout, bosses and items. They are
+        already in our test version. After that comes
         a Circuit to play with friends, and a version for iPhone. There are no dates for those yet, and
         details may change.
       </p>

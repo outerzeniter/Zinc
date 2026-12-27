@@ -14,11 +14,17 @@ export function HomeHero() {
         <p className={styles.tagline}>{tagline}</p>
         <p className={styles.pitch}>{pitch}</p>
         <div className={styles.actions}>
-          {downloads.map(({ label, href }, index) => (
-            <CutButton key={href} href={href} variant={index === 0 ? 'primary' : 'secondary'}>
-              {label}
-            </CutButton>
-          ))}
+          {downloads.map(({ label, href }) =>
+            href ? (
+              <CutButton key={label} href={href}>
+                {label}
+              </CutButton>
+            ) : (
+              <CutButton key={label} disabled>
+                {label}
+              </CutButton>
+            ),
+          )}
         </div>
         <p className={styles.note}>{note}</p>
         <details className={styles.installing}>

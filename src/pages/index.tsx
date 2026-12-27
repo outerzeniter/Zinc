@@ -17,7 +17,7 @@ export default function HomePage() {
         <title>Zincintic: a sci-fi dungeon study game for students</title>
         <meta
           name="description"
-          content="Study to charge a locked door, win a short card fight behind it and upgrade your gear. Free for Android, with a timer for Windows."
+          content="Study to charge a locked door, win a short card fight behind it and upgrade your gear. In the making for Android, with a timer for Windows."
         />
       </Head>
       <HomeHero />

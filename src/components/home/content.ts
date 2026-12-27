@@ -15,16 +15,16 @@ export const homeContent = {
   pitch:
     'A sci-fi study game for high school and college students. Put your phone down, focus on your work, and go deeper with every session. Study charges the next door. Behind it waits a short fight, and loot to upgrade.',
   downloads: [
-    { label: 'Get it for Android', href: downloads.android },
-    { label: 'Timer for Windows', href: downloads.windows },
+    // Without a link, the button is disabled. Give it one once the game is out.
+    { label: 'Android: coming soon', href: '' },
+    { label: 'Get the Windows timer', href: downloads.windows },
   ],
-  note: `Version ${version}, free. An iPhone version is planned.`,
+  note: `The timer (version ${version}) follows the timer in the game, so it needs the game on your phone. The game isn’t out yet.`,
   installing: {
-    label: 'How to install it',
+    label: 'How to install the timer',
     steps: [
-      'On Android, open the downloaded file. Your phone asks to allow apps from your browser the first time.',
-      'On Windows, the timer isn’t signed yet, so Windows may warn you. Choose More info, then Run anyway.',
-      'You need the game on your phone first. The timer for your computer is an extra.',
+      'Open the downloaded file. It isn’t signed yet, so Windows may warn you. Choose More info, then Run anyway.',
+      'Type the code it shows into Settings in the game.',
     ],
   },
 };

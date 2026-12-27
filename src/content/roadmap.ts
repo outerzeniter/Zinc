@@ -5,8 +5,8 @@ export interface Release {
   name: string;
   /** Where it falls in the order. Leave dates out until they are certain. */
   stage: string;
-  /** Whether people can play it today. */
-  out: boolean;
+  /** Whether it is made. What isn't gets a dashed marker. */
+  made: boolean;
   summary: string;
   circuit: {
     name: string;
@@ -31,14 +31,14 @@ function mapOf(id: string) {
 }
 
 /**
- * What is in the game, and then what is planned, first to last. The maps and
- * bosses of what is out come from the game.
+ * What the first release has, and then what is planned after it. The maps and
+ * bosses of what is made come from the game. The game itself isn't out yet.
  */
 export const releases: Release[] = [
   {
     name: 'Power On',
-    stage: 'Out now',
-    out: true,
+    stage: 'First release',
+    made: true,
     summary: 'Study, open a room, fight, upgrade and do it again.',
     circuit: {
       twist: 'One clean loop of six rooms that teaches you the rhythm.',
@@ -53,8 +53,8 @@ export const releases: Release[] = [
   },
   {
     name: 'Deep Freeze',
-    stage: 'Out now',
-    out: true,
+    stage: 'First release',
+    made: true,
     summary: 'The cooling system has failed, and the ice has started to spread.',
     circuit: {
       twist: 'A spiral that winds inward. Floors are slick, so you slide until something stops you.',
@@ -69,8 +69,8 @@ export const releases: Release[] = [
   },
   {
     name: 'Overgrowth',
-    stage: 'Out now',
-    out: true,
+    stage: 'First release',
+    made: true,
     summary: 'Something green has taken root in the old server halls.',
     circuit: {
       twist: 'The path branches, and you choose which way to grow. Every branch leads to the boss.',
@@ -85,8 +85,8 @@ export const releases: Release[] = [
   },
   {
     name: 'Blackout',
-    stage: 'Out now',
-    out: true,
+    stage: 'First release',
+    made: true,
     summary: 'The lights go out, and the map goes with them.',
     circuit: {
       twist: 'Rooms stay hidden until you clear the one next to them. Some paths are dead ends with extra loot.',
@@ -102,7 +102,7 @@ export const releases: Release[] = [
   {
     name: 'Party Line',
     stage: 'Planned',
-    out: false,
+    made: false,
     summary: 'The first Circuit for friends, and the next big thing to make. It stays separate, so solo players miss nothing.',
     circuit: {
       name: 'The Party Circuit',

@@ -144,7 +144,7 @@
 }
 
 /* What isn't in the game yet looks like it still has no power. */
-.release[data-out='false'] .marker {
+.release[data-made='false'] .marker {
   border-style: dashed;
   border-color: var(--color-muted);
   color: var(--color-muted);
