@@ -4,7 +4,7 @@ import { CutButton, GlowHeading, Panel } from '@/ui';
 import { gameFeaturesContent } from './content';
 import styles from './GameFeatures.module.css';
 
-/** The planned game features, each linked to the section that explains it. */
+/** The game's features, each linked to the section that explains it. */
 export function GameFeatures() {
   const { headline, intro, items, roadmap } = gameFeaturesContent;
 

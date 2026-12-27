@@ -6,14 +6,14 @@ import { GlowHeading, Panel, Reveal, RevealItem, useReducedMotion } from '@/ui';
 import { ReleaseMap } from './ReleaseMap';
 import styles from './Roadmap.module.css';
 
-/** The planned releases down a powered line, each with its Circuit and its items. */
+/** What is out and what is planned down a powered line, each with its Circuit and its items. */
 export function Roadmap({ releases }: { releases: Release[] }) {
   const still = useReducedMotion();
 
   return (
     <ol className={styles.releases}>
-      {releases.map(({ name, stage, summary, circuit, items, itemsNote }, index) => (
-        <li key={name} className={styles.release}>
+      {releases.map(({ name, stage, out, summary, circuit, items, itemsNote }, index) => (
+        <li key={name} className={styles.release} data-out={out}>
           <span className={styles.marker} aria-hidden="true">
             {index + 1}
           </span>
@@ -33,7 +33,9 @@ export function Roadmap({ releases }: { releases: Release[] }) {
                     </div>
                     <h3>{circuit.name}</h3>
                     <p>{circuit.twist}</p>
-                    <p className={styles.boss}>Boss: {circuit.boss}</p>
+                    <p className={styles.boss}>
+                      {circuit.bosses.length > 1 ? 'Bosses' : 'Boss'}: {circuit.bosses.join(', ')}
+                    </p>
                   </div>
                   <div>
                     <ul className={styles.items}>
@@ -49,7 +51,7 @@ export function Roadmap({ releases }: { releases: Release[] }) {
                         </li>
                       ))}
                     </ul>
-                    <h3>New items</h3>
+                    <h3>{out ? 'Some of its items' : 'Ideas for items'}</h3>
                     <p>{itemsNote}</p>
                   </div>
                 </div>

@@ -166,6 +166,7 @@
   display: block;
   width: 9rem;
   height: 9rem;
+  color: var(--color-heading);
   margin: 0 auto 0.5rem;
   color: var(--color-heading);
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-heading) 45%, transparent));
@@ -294,4 +295,17 @@ span.arrow {
 .arrow:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
+}
+
+.gearArt {
+  width: 100%;
+  height: 9rem;
+  color: var(--color-heading);
+}
+
+.picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
 }

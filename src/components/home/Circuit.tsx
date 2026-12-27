@@ -5,7 +5,7 @@ import { CutButton, GlowHeading } from '@/ui';
 import { circuitContent } from './content';
 import styles from './Circuit.module.css';
 
-/** Lets visitors click through the planned loop: study, open, fight, upgrade. */
+/** Lets visitors click through the loop: study, open, fight, upgrade. */
 export function Circuit() {
   const [progress, setProgress] = useState({ room: 0, step: 0 });
   const { headline, intro, steps, finish, note, more } = circuitContent;

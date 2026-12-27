@@ -31,6 +31,29 @@
   margin-top: 2rem;
 }
 
+/* Small print under the buttons. */
+.note {
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+
+.installing {
+  max-width: 34rem;
+  margin-top: 0.5rem;
+}
+
+.installing summary {
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+.installing ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
 .art {
   width: 100%;
   max-width: 24rem;

@@ -55,7 +55,7 @@
 
 .items {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 1.25rem 0 0;
   padding: 0;
@@ -71,22 +71,15 @@
   place-items: center;
   aspect-ratio: 1;
   margin-bottom: 0.5rem;
-  padding: 10%;
+  padding: 6%;
   border: 1px solid var(--color-line);
   color: var(--color-heading);
   background: var(--color-surface);
 }
 
-.cell svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.unknown .cell {
-  border-style: dashed;
-  color: var(--color-muted);
-  font: 700 2rem/1 var(--font-heading);
+/* Made by merging two other items. */
+.items li[data-evolved] {
+  color: var(--color-accent);
 }
 
 @media (max-width: 480px) {

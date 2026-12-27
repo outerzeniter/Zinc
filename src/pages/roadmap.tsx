@@ -14,14 +14,14 @@ export default function RoadmapPage() {
         <title>Roadmap | Zincintic</title>
         <meta
           name="description"
-          content="The planned releases for Zincintic. Each one adds a new Circuit and new items to collect."
+          content="The four Circuits in Zincintic today, and what is planned next."
         />
       </Head>
       <GlowHeading>Roadmap</GlowHeading>
       <p style={{ maxWidth: '42rem' }}>
-        The game is still being planned. This is the order we have in mind: each release adds a Circuit
-        with its own layout, and the items you can find there. There are no dates yet, and details may
-        change.
+        The first release has four Circuits, each with its own layout, bosses and items. After that comes
+        a Circuit to play with friends, and a version for iPhone. There are no dates for those yet, and
+        details may change.
       </p>
       <Roadmap releases={releases} />
     </SiteShell>

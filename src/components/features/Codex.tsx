@@ -1,11 +1,10 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { GameArt } from '@/components/GameArt';
 import type { CodexSection } from '@/content/codex';
 import { GlowHeading, Panel } from '@/ui';
-import { Item } from './items';
-import art from './art.module.css';
 import styles from './Codex.module.css';
 
-/** The item codex: a tab per section, and a framed page per class. Items blink out of step. */
+/** The item codex: a tab per section, and a framed page per class. */
 export function Codex({ sections }: { sections: CodexSection[] }) {
   const id = useId();
   const [open, setOpen] = useState(0);
@@ -61,7 +60,7 @@ export function Codex({ sections }: { sections: CodexSection[] }) {
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={sections[open].id} tabIndex={0}>
         <p className={styles.body}>{body}</p>
         <ul className={styles.classes}>
-          {classes.map(({ title, body: text, items }, classIndex) => (
+          {classes.map(({ title, body: text, items }) => (
             <li key={title}>
               <Panel>
                 <GlowHeading as="h3" className={styles.title}>
@@ -69,23 +68,14 @@ export function Codex({ sections }: { sections: CodexSection[] }) {
                 </GlowHeading>
                 <p>{text}</p>
                 <ul className={styles.items}>
-                  {items.map(({ name, art: drawing }, index) => (
-                    <li key={name}>
-                      <div
-                        className={`${styles.cell} ${art.blink}`}
-                        style={{ '--delay': `${-(classIndex * 0.7 + index * 0.8)}s` } as CSSProperties}
-                      >
-                        <Item name={drawing} />
+                  {items.map(({ name, text: story, evolved, art: drawing }) => (
+                    <li key={name} title={story} data-evolved={evolved || undefined}>
+                      <div className={styles.cell}>
+                        <GameArt art={drawing} />
                       </div>
                       {name}
                     </li>
                   ))}
-                  <li className={styles.unknown}>
-                    <div className={styles.cell} aria-hidden="true">
-                      <span className={art.pulse}>?</span>
-                    </div>
-                    Not found
-                  </li>
                 </ul>
               </Panel>
             </li>
