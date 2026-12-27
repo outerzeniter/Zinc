@@ -11,12 +11,11 @@ export const siteLinks = [
 
 export { featuresHref };
 
-/** The version of the game that the download buttons get. Change it after publishing a new release. */
+/** The version of the timer that the download button gets. Change it after publishing a new release. */
 export const version = '1.3';
 
 const release = `https://github.com/outerzeniter/Zincintic/releases/download/v${version}`;
 
 export const downloads = {
-  android: `${release}/Zincintic.Version.${version}.apk`,
   windows: `${release}/Zincintic.Timer.Version.${version}.exe`,
 };

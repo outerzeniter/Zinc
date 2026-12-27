@@ -48,7 +48,7 @@ Use `next/link` for links between pages. It adds the folder; a plain
 1. `node scripts/import-game.mjs <folder of the Zincintic repository>` copies the
    items, bosses, creatures, maps and numbers into `src/content/game.json`.
 2. Set `version` in `src/content/site.ts` once that version is published under
-   Releases in the Zincintic repository. The download buttons point to its files.
+   Releases in the Zincintic repository. The download button points to its timer.
 3. Replace the pictures in `src/images/` if the game looks different now.
 
 ## Building a page
@@ -80,7 +80,7 @@ of the game itself. Shared movement for both is in
 
 ## Roadmap
 
-`src/content/roadmap.ts` lists what is out and then what is planned, each with its
+`src/content/roadmap.ts` lists what is made and then what is planned, each with its
 Circuit and items. The page is at `/roadmap/`. Leave out dates until they
 are certain.
 
